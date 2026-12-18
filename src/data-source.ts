@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { DataSource } from 'typeorm';
-import { AudioTrackEntity } from './audio-track/audio-track.entity';
-import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity';
-import { UserEntity } from './user/user.entity';
+import { AudioTrackEntity } from './audio-track/audio-track.entity.js';
+import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity.js';
+import { UserEntity } from './user/user.entity.js';
 
 /**
  * Standalone TypeORM DataSource, separate from AppModule's TypeOrmModule.forRootAsync

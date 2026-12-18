@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository } from 'typeorm';
-import { CHAT_COMPLETION_PORT, ChatCompletionPort } from '../ai/ports/chat-completion.port';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity';
-import { EncryptionService } from '../common/services/encryption.service';
-import { dayWindow } from './day-window';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ai/ports/chat-completion.port.js';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
+import { EncryptionService } from '../common/services/encryption.service.js';
+import { dayWindow } from './day-window.js';
 
 export interface DayMemoryItem {
   trackId: string;

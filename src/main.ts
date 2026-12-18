@@ -3,7 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { WsAdapter } from '@nestjs/platform-ws';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
 import { join } from 'path';
 import { existsSync } from 'fs';
 import express from 'express';
@@ -16,7 +16,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   if (config.get<string>('env') === 'development') {
-    const publicDir = join(__dirname, '..', 'public');
+    const publicDir = join(import.meta.dirname, '..', 'public');
     if (existsSync(publicDir)) {
       app.use('/public', express.static(publicDir));
     }

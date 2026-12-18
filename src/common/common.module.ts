@@ -1,9 +1,9 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { OpenAiService } from './services/openai.service';
-import { S3_CLIENT, createS3Client } from './services/s3-client.provider';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client';
-import { EncryptionService } from './services/encryption.service';
+import { OpenAiService } from './services/openai.service.js';
+import { S3_CLIENT, createS3Client } from './services/s3-client.provider.js';
+import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
+import { EncryptionService } from './services/encryption.service.js';
 
 /**
  * Global module exposing cross-cutting, stateless services (OpenAI client,

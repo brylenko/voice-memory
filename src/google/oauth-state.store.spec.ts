@@ -1,4 +1,4 @@
-import { OAuthStateStore } from './oauth-state.store';
+import { OAuthStateStore } from './oauth-state.store.js';
 
 describe('OAuthStateStore', () => {
   let store: OAuthStateStore;

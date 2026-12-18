@@ -8,11 +8,11 @@
  */
 import 'reflect-metadata';
 import OpenAI from 'openai';
-import { buildAssistantMessages } from '../assistant/application/assistant-prompt';
-import { parseTopic } from '../assistant/application/assistant-topic';
-import { toPlainText } from '../assistant/application/plain-text';
-import { AiAvailabilityService } from '../ai/ai-availability';
-import { OpenAiWebSearchChatStreamAdapter } from '../ai/adapters/openai-web-search-chat-stream.adapter';
+import { buildAssistantMessages } from '../assistant/application/assistant-prompt.js';
+import { parseTopic } from '../assistant/application/assistant-topic.js';
+import { toPlainText } from '../assistant/application/plain-text.js';
+import { AiAvailabilityService } from '../ai/ai-availability.js';
+import { OpenAiWebSearchChatStreamAdapter } from '../ai/adapters/openai-web-search-chat-stream.adapter.js';
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);

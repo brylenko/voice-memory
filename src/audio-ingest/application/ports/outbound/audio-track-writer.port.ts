@@ -1,4 +1,4 @@
-import type { AudioTrackEntity } from '../../../../audio-track/audio-track.entity';
+import type { AudioTrackEntity } from '../../../../audio-track/audio-track.entity.js';
 
 /**
  * A "channel" is whichever inbound adapter produced the recording. Adding a new

@@ -3,19 +3,19 @@ import { Inject, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import type { Job, Queue } from 'bull';
-import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../audio-track/audio-track.entity';
-import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository';
-import { NotificationService } from '../notification/notification.service';
-import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util';
-import { AUDIO_RETRIEVAL_PORT, AudioRetrievalPort } from './ports/audio-retrieval.port';
-import { TRANSCRIPTION_PORT, TranscriptionPort } from '../ai/ports/transcription.port';
-import { EMBEDDING_PORT, EmbeddingPort } from '../ai/ports/embedding.port';
-import { SUMMARIZATION_PORT, SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port';
-import { BALANCE_CHECKER_PORT, BalanceCheckerPort } from '../billing/ports/balance-checker.port';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client';
-import type { AudioProcessingJob } from './audio-processing-job.interface';
-import { UserEntity } from '../user/user.entity';
-import { EncryptionService } from '../common/services/encryption.service';
+import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../audio-track/audio-track.entity.js';
+import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
+import { NotificationService } from '../notification/notification.service.js';
+import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.js';
+import { AUDIO_RETRIEVAL_PORT, type AudioRetrievalPort } from './ports/audio-retrieval.port.js';
+import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../ai/ports/transcription.port.js';
+import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
+import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
+import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/balance-checker.port.js';
+import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
+import type { AudioProcessingJob } from './audio-processing-job.interface.js';
+import { UserEntity } from '../user/user.entity.js';
+import { EncryptionService } from '../common/services/encryption.service.js';
 
 @Processor('audio-processing')
 export class AudioProcessorProcessor {

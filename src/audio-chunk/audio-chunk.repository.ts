@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { DayOfWeek } from './audio-chunk.entity';
+import { DayOfWeek } from './audio-chunk.entity.js';
 
 export interface InsertChunkInput {
   trackId: string;

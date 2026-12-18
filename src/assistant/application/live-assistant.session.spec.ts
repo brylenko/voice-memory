@@ -1,9 +1,10 @@
-import type { ChatMessage } from '../../ai/ports/chat-completion.port';
-import type { ChatStreamPort } from '../../ai/ports/chat-stream.port';
-import { AssistantEvent, LiveAssistantSession } from './live-assistant.session';
-import type { MemoryContextPort } from './ports/memory-context.port';
-import { AiUnavailableError } from '../../ai/ai-availability';
-import type { MemoryRecallPort } from './ports/memory-recall.port';
+import type { ChatMessage } from '../../ai/ports/chat-completion.port.js';
+import type { ChatStreamPort } from '../../ai/ports/chat-stream.port.js';
+import { AssistantEvent, LiveAssistantSession } from './live-assistant.session.js';
+import type { MemoryContextPort } from './ports/memory-context.port.js';
+import { AiUnavailableError } from '../../ai/ai-availability.js';
+import type { MemoryRecallPort } from './ports/memory-recall.port.js';
+import { buildAssistantMessages, currentRequestStart } from './assistant-prompt.js';
 
 async function* stream(parts: string[], delayMs = 0): AsyncIterable<string> {
   for (const p of parts) {
@@ -211,8 +212,6 @@ describe('LiveAssistantSession', () => {
 });
 
 describe('buildAssistantMessages', () => {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { buildAssistantMessages } = require('./assistant-prompt');
   const u = (text: string) => ({ id: '1', text, at: new Date('2026-11-06T10:00:00Z') });
 
   it('allows complete answers when the user explicitly asks for a list', () => {
@@ -233,8 +232,6 @@ describe('buildAssistantMessages', () => {
 });
 
 describe('currentRequestStart', () => {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { currentRequestStart } = require('./assistant-prompt');
   const at = (s: number) => ({ id: String(s), text: 'x', at: new Date(s * 1000) });
 
   it('groups utterances finished within 4 s into the latest request', () => {

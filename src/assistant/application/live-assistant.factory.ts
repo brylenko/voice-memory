@@ -1,13 +1,13 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { CHAT_STREAM_PORT, ChatStreamPort } from '../../ai/ports/chat-stream.port';
+import { CHAT_STREAM_PORT, type ChatStreamPort } from '../../ai/ports/chat-stream.port.js';
 import {
   AssistantEvent,
   LiveAssistantContext,
   LiveAssistantSession,
-} from './live-assistant.session';
-import { MEMORY_CONTEXT_PORT, MemoryContextPort } from './ports/memory-context.port';
-import { MEMORY_RECALL_PORT, MemoryRecallPort } from './ports/memory-recall.port';
+} from './live-assistant.session.js';
+import { MEMORY_CONTEXT_PORT, MemoryContextPort } from './ports/memory-context.port.js';
+import { MEMORY_RECALL_PORT, MemoryRecallPort } from './ports/memory-recall.port.js';
 
 /**
  * Factory (GoF) that wires singleton ports into short-lived, per-connection

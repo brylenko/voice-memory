@@ -1,13 +1,16 @@
-import { LocalDiskStorageAdapter } from './local-disk-storage.adapter';
-import { access } from 'fs/promises';
+import { jest } from '@jest/globals';
 import { ConfigService } from '@nestjs/config';
 
-jest.mock('fs/promises', () => ({
-  ...jest.requireActual('fs/promises'),
+// ESM: jest.mock isn't hoisted above imports, so mock first, then import the
+// modules that must see the mock.
+jest.unstable_mockModule('fs/promises', () => ({
+  ...(jest.requireActual('fs/promises') as object),
   access: jest.fn(),
-  mkdir: jest.fn().mockResolvedValue(undefined),
-  writeFile: jest.fn().mockResolvedValue(undefined),
+  mkdir: jest.fn<() => Promise<undefined>>().mockResolvedValue(undefined),
+  writeFile: jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
 }));
+const { access } = await import('fs/promises');
+const { LocalDiskStorageAdapter } = await import('./local-disk-storage.adapter.js');
 
 const accessMock = access as jest.MockedFunction<typeof access>;
 

@@ -1,4 +1,4 @@
-import { dataSource } from '../data-source';
+import { dataSource } from '../data-source.js';
 
 async function main() {
   await dataSource.initialize();

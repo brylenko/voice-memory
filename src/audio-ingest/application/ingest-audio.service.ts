@@ -3,19 +3,19 @@ import {
   IngestAudioCommand,
   IngestAudioResult,
   IngestAudioUseCase,
-} from './ports/inbound/ingest-audio.use-case';
-import { AUDIO_METADATA_PORT, AudioMetadataPort } from './ports/outbound/audio-metadata.port';
-import { BALANCE_CHECKER_PORT, BalanceCheckerPort } from '../../billing/ports/balance-checker.port';
-import { AUDIO_STORAGE_PORT, AudioStoragePort } from './ports/outbound/audio-storage.port';
+} from './ports/inbound/ingest-audio.use-case.js';
+import { AUDIO_METADATA_PORT, type AudioMetadataPort } from './ports/outbound/audio-metadata.port.js';
+import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../../billing/ports/balance-checker.port.js';
+import { AUDIO_STORAGE_PORT, type AudioStoragePort } from './ports/outbound/audio-storage.port.js';
 import {
   AUDIO_TRACK_WRITER_PORT,
-  AudioTrackWriterPort,
-} from './ports/outbound/audio-track-writer.port';
+  type AudioTrackWriterPort,
+} from './ports/outbound/audio-track-writer.port.js';
 import {
   AUDIO_PROCESSING_QUEUE_PORT,
-  AudioProcessingQueuePort,
-} from './ports/outbound/audio-processing-queue.port';
-import { InsufficientBalanceError } from './errors';
+  type AudioProcessingQueuePort,
+} from './ports/outbound/audio-processing-queue.port.js';
+import { InsufficientBalanceError } from './errors.js';
 
 /**
  * The hexagon's core. Contains 100% of the "ingest a recording" business rules

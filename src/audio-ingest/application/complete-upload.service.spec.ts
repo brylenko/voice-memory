@@ -1,8 +1,8 @@
-import { CompleteUploadService } from './complete-upload.service';
-import { TrackAlreadyProcessingError, TrackNotFoundError, TrackOwnershipError } from './errors';
-import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port';
-import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port';
-import { AudioTrackEntity, AudioTrackStatus } from '../../audio-track/audio-track.entity';
+import { CompleteUploadService } from './complete-upload.service.js';
+import { TrackAlreadyProcessingError, TrackNotFoundError, TrackOwnershipError } from './errors.js';
+import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port.js';
+import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port.js';
+import { AudioTrackEntity, AudioTrackStatus } from '../../audio-track/audio-track.entity.js';
 
 const TRACK_ID = 'track-uuid-002';
 const USER_ID = 'user-001';

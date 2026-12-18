@@ -1,8 +1,8 @@
 import { Logger } from '@nestjs/common';
 import type OpenAI from 'openai';
-import type { ChatCompletionOptions, ChatMessage } from '../ports/chat-completion.port';
-import type { ChatStreamPort } from '../ports/chat-stream.port';
-import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability';
+import type { ChatCompletionOptions, ChatMessage } from '../ports/chat-completion.port.js';
+import type { ChatStreamPort } from '../ports/chat-stream.port.js';
+import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.js';
 
 export interface WebSearchStreamConfig {
   model: string;

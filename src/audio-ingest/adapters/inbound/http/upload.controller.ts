@@ -11,26 +11,26 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString } from 'class-validator';
-import type { AudioSourceChannel } from '../../../application/ports/outbound/audio-track-writer.port';
+import type { AudioSourceChannel } from '../../../application/ports/outbound/audio-track-writer.port.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import type { Request } from 'express';
-import { DeviceAuthGuard } from './device-auth.guard';
+import { DeviceAuthGuard } from './device-auth.guard.js';
 import {
   REQUEST_UPLOAD_USE_CASE,
-  RequestUploadUseCase,
-} from '../../../application/ports/inbound/request-upload.use-case';
+  type RequestUploadUseCase,
+} from '../../../application/ports/inbound/request-upload.use-case.js';
 import {
   COMPLETE_UPLOAD_USE_CASE,
-  CompleteUploadUseCase,
-} from '../../../application/ports/inbound/complete-upload.use-case';
+  type CompleteUploadUseCase,
+} from '../../../application/ports/inbound/complete-upload.use-case.js';
 import {
   InsufficientBalanceError,
   TrackAlreadyProcessingError,
   TrackNotFoundError,
   TrackOwnershipError,
-} from '../../../application/errors';
-import { UserEntity } from '../../../../user/user.entity';
+} from '../../../application/errors.js';
+import { UserEntity } from '../../../../user/user.entity.js';
 
 class RequestUploadDto {
   @IsInt()

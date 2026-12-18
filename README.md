@@ -513,8 +513,10 @@ Not served in production — the static middleware is only mounted when `ENV=dev
   as upload, body: `{ query }`. `userId` is resolved from the serial — no
   user id in the request body. Returns the grounded answer, the resolved date
   window, and the source chunks used.
-- `GET /health` — returns `{ status: "ok" }` after a live DB ping. Used by
-  orchestrators (ECS/k8s) to distinguish "up" from "up but broken".
+- `GET /health` — Terminus check: pings Postgres and Redis (Bull's job store),
+  reports event-loop lag as info. `200 { status: "ok", info, error, details }`,
+  or `503` naming the failed dependency in `error`. Used by orchestrators
+  (ECS/k8s) to distinguish "up" from "up but broken".
 
 ## Path to production — known gaps, ranked by severity
 

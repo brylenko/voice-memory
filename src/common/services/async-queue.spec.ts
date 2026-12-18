@@ -1,4 +1,4 @@
-import { AsyncQueue } from './async-queue';
+import { AsyncQueue } from './async-queue.js';
 
 async function collect<T>(it: AsyncIterable<T>): Promise<T[]> {
   const out: T[] = [];

@@ -6,22 +6,22 @@ import { IncomingMessage } from 'http';
 import { URL } from 'url';
 import {
   UTTERANCE_TRANSCRIPTION_PORT,
-  UtteranceTranscriptionPort,
-} from '../../../../ai/ports/utterance-transcription.port';
-import { DeviceUserResolver } from '../../../../user/device-user.resolver';
-import { LiveTrackService } from '../../../../streaming/live-track.service';
-import { WsAuthError, WsHmacAuthService } from '../../../../streaming/ws-hmac-auth.service';
+  type UtteranceTranscriptionPort,
+} from '../../../../ai/ports/utterance-transcription.port.js';
+import { DeviceUserResolver } from '../../../../user/device-user.resolver.js';
+import { LiveTrackService } from '../../../../streaming/live-track.service.js';
+import { WsAuthError, WsHmacAuthService } from '../../../../streaming/ws-hmac-auth.service.js';
 import { ConfigService } from '@nestjs/config';
-import { LiveAssistantFactory } from '../../../application/live-assistant.factory';
-import { SPEECH_SYNTHESIS_PORT, SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port';
-import { SpeechEvent, SpeechRelay } from './speech-relay';
-import { parseTopic, topicTranscriptionHint } from '../../../application/assistant-topic';
-import { aiErrorCode } from '../../../../ai/ai-availability';
+import { LiveAssistantFactory } from '../../../application/live-assistant.factory.js';
+import { SPEECH_SYNTHESIS_PORT, type SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port.js';
+import { SpeechEvent, SpeechRelay } from './speech-relay.js';
+import { parseTopic, topicTranscriptionHint } from '../../../application/assistant-topic.js';
+import { aiErrorCode } from '../../../../ai/ai-availability.js';
 import type {
   AssistantEvent,
   AssistantMode,
   LiveAssistantSession,
-} from '../../../application/live-assistant.session';
+} from '../../../application/live-assistant.session.js';
 
 type ServerEvent =
   | AssistantEvent

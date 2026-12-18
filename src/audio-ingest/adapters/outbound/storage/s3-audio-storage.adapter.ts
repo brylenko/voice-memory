@@ -4,13 +4,13 @@ import { PutObjectCommand, GetObjectCommand, HeadObjectCommand, NotFound, S3Clie
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { randomUUID } from 'crypto';
 import { extname } from 'path';
-import { S3_CLIENT } from '../../../../common/services/s3-client.provider';
+import { S3_CLIENT } from '../../../../common/services/s3-client.provider.js';
 import {
   AudioStoragePort,
   PresignedUpload,
   SaveAudioInput,
   StoredAudioFile,
-} from '../../../application/ports/outbound/audio-storage.port';
+} from '../../../application/ports/outbound/audio-storage.port.js';
 
 const CONTENT_TYPE_BY_EXT: Record<string, string> = {
   '.mp3': 'audio/mpeg',

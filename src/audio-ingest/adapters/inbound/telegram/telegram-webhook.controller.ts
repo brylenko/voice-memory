@@ -2,20 +2,20 @@ import { Body, Controller, HttpCode, HttpStatus, Inject, Logger, Post, UseGuards
 import { withTraceId } from 'loopwarden';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { TelegramWebhookGuard } from './telegram-webhook.guard';
-import { TelegramApiClient } from './telegram-api.client';
-import type { TelegramUpdate } from './telegram-update.types';
+import { TelegramWebhookGuard } from './telegram-webhook.guard.js';
+import { TelegramApiClient } from './telegram-api.client.js';
+import type { TelegramUpdate } from './telegram-update.types.js';
 import {
   INGEST_AUDIO_USE_CASE,
-  IngestAudioUseCase,
-} from '../../../application/ports/inbound/ingest-audio.use-case';
-import { InsufficientBalanceError } from '../../../application/errors';
-import { TRANSCRIPTION_PORT, TranscriptionPort } from '../../../../ai/ports/transcription.port';
-import { INTENT_CLASSIFIER_PORT, IntentClassifierPort } from '../../../../ai/ports/intent-classifier.port';
-import { RagService } from '../../../../rag/rag.service';
-import { UserEntity } from '../../../../user/user.entity';
-import { TasksService } from './tasks.service';
-import { CalendarCallbackService } from './calendar-callback.service';
+  type IngestAudioUseCase,
+} from '../../../application/ports/inbound/ingest-audio.use-case.js';
+import { InsufficientBalanceError } from '../../../application/errors.js';
+import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../../../../ai/ports/transcription.port.js';
+import { INTENT_CLASSIFIER_PORT, type IntentClassifierPort } from '../../../../ai/ports/intent-classifier.port.js';
+import { RagService } from '../../../../rag/rag.service.js';
+import { UserEntity } from '../../../../user/user.entity.js';
+import { TasksService } from './tasks.service.js';
+import { CalendarCallbackService } from './calendar-callback.service.js';
 
 @Controller('telegram')
 export class TelegramWebhookController {
