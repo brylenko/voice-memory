@@ -7,6 +7,7 @@ import { CALENDAR_TAG_PATTERNS, isCalendarTag } from '../../../../audio-track/ca
 import { GoogleCalendarService, CalendarEvent } from '../../../../google/google-calendar.service.ts';
 import { OAuthStateStore } from '../../../../google/oauth-state.store.ts';
 import { TelegramApiClient } from './telegram-api.client.ts';
+import { EncryptionService } from '../../../../common/services/encryption.service.ts';
 
 // callback_data payload format (all ≤64 bytes):
 //   cal_events:<trackId>          → show events list (Google or DB fallback); userId resolved from track
@@ -28,6 +29,7 @@ export class CalendarCallbackService {
     private readonly calendar: GoogleCalendarService,
     private readonly oauthState: OAuthStateStore,
     private readonly telegram: TelegramApiClient,
+    private readonly encryption: EncryptionService,
   ) {}
 
   async handle(
@@ -217,8 +219,12 @@ export class CalendarCallbackService {
     if (user?.googleAccessToken) {
       try {
         const events = await this.calendar.getUpcomingEvents(user.googleAccessToken, MAX_EVENTS);
-        const found = events.find((e) => e.id === eventId);
-        if (found) eventTitle = found.title;
+        // callback_data carries only the first 16 chars of the id (Telegram's 64-byte limit)
+        const found = events.find((e) => e.id.startsWith(eventId));
+        if (found) {
+          eventId = found.id;
+          eventTitle = found.title;
+        }
       } catch {
         // best-effort; we still save the eventId
       }
@@ -244,22 +250,17 @@ export class CalendarCallbackService {
     messageId: number,
   ): Promise<void> {
     // IDs were truncated to 8 chars — find by prefix
-    const track = await this.trackRepo.createQueryBuilder('t').where('t.id LIKE :p', { p: `${trackIdShort}%` }).getOne();
-    const ref = await this.trackRepo.createQueryBuilder('t').where('t.id LIKE :p', { p: `${refTrackIdShort}%` }).getOne();
+    // id is a uuid column: Postgres has no LIKE for uuid, so compare its text form
+    const track = await this.trackRepo.createQueryBuilder('t').where('t.id::text LIKE :p', { p: `${trackIdShort}%` }).getOne();
+    const ref = await this.trackRepo.createQueryBuilder('t').where('t.id::text LIKE :p', { p: `${refTrackIdShort}%` }).getOne();
     if (!track || !ref) {
       await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Track not found');
       return;
     }
     const trackId = track.id;
     const refTrackId = ref.id;
-    if (!ref) {
-      await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Track not found');
-      return;
-    }
 
-    const summaries = typeof ref.summaries === 'string'
-      ? (() => { try { return JSON.parse(ref.summaries as unknown as string); } catch { return null; } })()
-      : ref.summaries;
+    const { summaries } = this.encryption.decryptTrack(ref);
     const label = summaries?.executive
       ? (summaries.executive as string).slice(0, 60)
       : ref.createdAt.toLocaleDateString('en-GB');

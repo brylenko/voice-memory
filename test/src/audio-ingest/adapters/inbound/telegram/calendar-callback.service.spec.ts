@@ -1,6 +1,9 @@
 import { CalendarCallbackService } from '../../../../../../src/audio-ingest/adapters/inbound/telegram/calendar-callback.service.ts';
 
-function setup(opts: { user?: Record<string, unknown> | null; track?: Record<string, unknown> | null; archive?: unknown[] } = {}) {
+function setup(opts: {
+  user?: Record<string, unknown> | null; track?: Record<string, unknown> | null; archive?: unknown[];
+  byPrefix?: Record<string, Record<string, unknown>>;
+} = {}) {
   const userQb: Record<string, jest.Mock> = {};
   for (const m of ['addSelect', 'where']) userQb[m] = jest.fn(() => userQb);
   userQb.getOne = jest.fn().mockResolvedValue(opts.user ?? null);
@@ -9,6 +12,10 @@ function setup(opts: { user?: Record<string, unknown> | null; track?: Record<str
   const trackQb: Record<string, jest.Mock> = {};
   for (const m of ['where', 'andWhere', 'orderBy', 'limit']) trackQb[m] = jest.fn(() => trackQb);
   trackQb.getMany = jest.fn().mockResolvedValue(opts.archive ?? []);
+  trackQb.getOne = jest.fn(async () => {
+    const [, params] = trackQb.where.mock.calls.at(-1)!;
+    return opts.byPrefix?.[String(params.p).replace('%', '')] ?? null;
+  });
   const tracks = {
     findOneBy: jest.fn().mockResolvedValue(opts.track === undefined ? { id: 'track-1', userId: 'u1' } : opts.track),
     createQueryBuilder: jest.fn(() => trackQb),
@@ -25,7 +32,14 @@ function setup(opts: { user?: Record<string, unknown> | null; track?: Record<str
     editMessageReplyMarkup: jest.fn().mockResolvedValue(undefined),
     sendMessage: jest.fn().mockResolvedValue(undefined),
   };
-  const service = new CalendarCallbackService(users as never, tracks as never, calendar as never, oauthState as never, telegram as never);
+  // Stored summaries are ciphertext; the fake cipher is a 'enc:' prefix on JSON.
+  const encryption = {
+    decryptTrack: jest.fn((t: { summaries?: unknown }) => {
+      if (typeof t.summaries === 'string') t.summaries = JSON.parse(t.summaries.slice('enc:'.length));
+      return t;
+    }),
+  };
+  const service = new CalendarCallbackService(users as never, tracks as never, calendar as never, oauthState as never, telegram as never, encryption as never);
   return { service, users, tracks, trackQb, calendar, oauthState, telegram };
 }
 
@@ -125,5 +139,47 @@ describe('CalendarCallbackService', () => {
 
     expect(telegram.editMessageReplyMarkup).toHaveBeenCalledWith(100, 9, null);
     expect(telegram.answerCallbackQuery).toHaveBeenLastCalledWith('q2', '❓ Unknown action');
+  });
+
+  it('cal_db_link finds both tracks by their short ids on the uuid column and labels with the decrypted summary', async () => {
+    const { service, tracks, trackQb, telegram } = setup({
+      byPrefix: {
+        'aaaa1111': { id: 'aaaa1111-0000-0000-0000-000000000000' },
+        'bbbb2222': { id: 'bbbb2222-0000-0000-0000-000000000000', summaries: 'enc:{"executive":"Interview with Anna about the backend role."}', createdAt: new Date() },
+      },
+    });
+
+    await service.handle('q1', 'cal_db_link:aaaa1111:bbbb2222', 100, 9);
+
+    // A uuid column has no LIKE operator; Postgres needs the text cast.
+    expect(trackQb.where).toHaveBeenCalledWith('t.id::text LIKE :p', { p: 'aaaa1111%' });
+    expect(tracks.update).toHaveBeenCalledWith('aaaa1111-0000-0000-0000-000000000000', {
+      calendarEventId: 'bbbb2222-0000-0000-0000-000000000000',
+      calendarEventTitle: 'Interview with Anna about the backend role.',
+    });
+    expect(telegram.sendMessage).toHaveBeenCalledWith(100, '📂 Recording linked to: Interview with Anna about the backend role.');
+  });
+
+  it('cal_db_link answers when a short id matches nothing', async () => {
+    const { service, tracks, telegram } = setup({ byPrefix: {} });
+
+    await service.handle('q1', 'cal_db_link:aaaa1111:bbbb2222', 100, 9);
+
+    expect(telegram.answerCallbackQuery).toHaveBeenCalledWith('q1', '❓ Track not found');
+    expect(tracks.update).not.toHaveBeenCalled();
+  });
+
+  it('cal_link resolves a Google event id cut to 16 chars back to the full event', async () => {
+    const fullId = 'a1b2c3d4e5f6g7h8_20301010T100000Z';
+    const { service, tracks, calendar, telegram } = setup({ user: { googleAccessToken: 'at', googleTokenExpiry: new Date('2099-01-01') } });
+    calendar.getUpcomingEvents.mockResolvedValue([{ id: fullId, title: 'Weekly sync', start: new Date('2030-10-10T10:00:00') }]);
+
+    await service.handle('q1', 'cal_events:track-1', 100, 9);
+    const callback = telegram.editMessageReplyMarkup.mock.calls[0][2][0][0].callback_data;
+    expect(Buffer.byteLength(callback)).toBeLessThanOrEqual(64); // Telegram's callback_data limit
+
+    await service.handle('q2', callback, 100, 9);
+
+    expect(tracks.update).toHaveBeenCalledWith('track-1', { calendarEventId: fullId, calendarEventTitle: 'Weekly sync' });
   });
 });
