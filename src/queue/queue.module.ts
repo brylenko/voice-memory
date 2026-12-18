@@ -61,5 +61,7 @@ import { S3AudioStorageAdapter } from '../audio-ingest/adapters/outbound/storage
         config.get<string>('storageDriver') === 's3' ? s3 : local,
     },
   ],
+  // The 'audio-processing' queue, so HealthModule pings the Redis connection the processor uses.
+  exports: [BullModule],
 })
 export class QueueModule {}
