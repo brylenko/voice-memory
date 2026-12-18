@@ -11,7 +11,7 @@
     "migrate": "node dist/scripts/run-migrations.js",
     "typeorm": "typeorm-ts-node-esm",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:cov": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    "test:cov": "npm test -- --coverage"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1095.0",

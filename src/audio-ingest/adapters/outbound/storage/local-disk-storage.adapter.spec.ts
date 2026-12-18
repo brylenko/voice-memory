@@ -1,3 +1,4 @@
+// Imported, not the global from jest.setup.js: @types/jest lacks unstable_mockModule.
 import { jest } from '@jest/globals';
 import { ConfigService } from '@nestjs/config';
 
