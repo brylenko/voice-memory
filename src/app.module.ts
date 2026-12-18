@@ -55,7 +55,8 @@ import { MemoryModule } from './memory/memory.module.js';
       }),
     }),
     ScheduleModule.forRoot(),
-    OutboxModule.forRoot({ isGlobal: true }),
+    // Producers call outbox.notify() after commit, so the poll only catches what a crash left behind.
+    OutboxModule.forRoot({ isGlobal: true, relay: { pollInterval: '10s' } }),
     CommonModule,
     AiModule,
     BillingModule,
