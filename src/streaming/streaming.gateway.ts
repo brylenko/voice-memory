@@ -12,16 +12,16 @@ import { URL } from 'url';
 import {
   STREAMING_TRANSCRIPTION_PORT,
   type StreamingTranscriptionPort,
-} from '../ai/ports/streaming-transcription.port.js';
+} from '../ai/ports/streaming-transcription.port.ts';
 import {
   UTTERANCE_TRANSCRIPTION_PORT,
   type UtteranceTranscriptionPort,
-} from '../ai/ports/utterance-transcription.port.js';
-import { DeviceUserResolver } from '../user/device-user.resolver.js';
-import { finalUtterancesAsDeltas, LiveSessionOptions, parseLiveSessionOptions } from './live-session-options.js';
-import { LiveTrackService } from './live-track.service.js';
-import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service.js';
-import { aiErrorCode } from '../ai/ai-availability.js';
+} from '../ai/ports/utterance-transcription.port.ts';
+import { DeviceUserResolver } from '../user/device-user.resolver.ts';
+import { finalUtterancesAsDeltas, LiveSessionOptions, parseLiveSessionOptions } from './live-session-options.ts';
+import { LiveTrackService } from './live-track.service.ts';
+import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service.ts';
+import { aiErrorCode } from '../ai/ai-availability.ts';
 
 interface TranscriptDelta   { type: 'transcript'; text: string; }
 interface DoneEvent         { type: 'done'; fullText: string; trackId: string; }

@@ -1,10 +1,10 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../../../../audio-track/audio-track.entity.js';
-import type { ActionTask } from '../../../../audio-track/audio-track.entity.js';
-import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../../../../ai/ports/chat-completion.port.js';
-import { EncryptionService } from '../../../../common/services/encryption.service.js';
+import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../../../../audio-track/audio-track.entity.ts';
+import type { ActionTask } from '../../../../audio-track/audio-track.entity.ts';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../../../../ai/ports/chat-completion.port.ts';
+import { EncryptionService } from '../../../../common/services/encryption.service.ts';
 
 @Injectable()
 export class TasksService {

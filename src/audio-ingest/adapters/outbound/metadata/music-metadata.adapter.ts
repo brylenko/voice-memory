@@ -3,7 +3,7 @@ import { parseBuffer } from 'music-metadata';
 import {
   AudioMetadataInput,
   AudioMetadataPort,
-} from '../../../application/ports/outbound/audio-metadata.port.js';
+} from '../../../application/ports/outbound/audio-metadata.port.ts';
 
 @Injectable()
 export class MusicMetadataAdapter implements AudioMetadataPort {

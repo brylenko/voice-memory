@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AudioTrackEntity } from '../audio-track/audio-track.entity.js';
-import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
-import { UserModule } from '../user/user.module.js';
-import { StreamingGateway } from './streaming.gateway.js';
-import { WsHmacAuthService } from './ws-hmac-auth.service.js';
-import { LiveTrackService } from './live-track.service.js';
+import { AudioTrackEntity } from '../audio-track/audio-track.entity.ts';
+import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.ts';
+import { UserModule } from '../user/user.module.ts';
+import { StreamingGateway } from './streaming.gateway.ts';
+import { WsHmacAuthService } from './ws-hmac-auth.service.ts';
+import { LiveTrackService } from './live-track.service.ts';
 
 @Module({
   imports: [UserModule, TypeOrmModule.forFeature([AudioTrackEntity])],

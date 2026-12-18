@@ -103,3 +103,8 @@ export class TelegramApiClient {
   }
 
 }
+
+/** Escapes text for a message sent with parse mode 'HTML'. */
+export function htmlEscape(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}

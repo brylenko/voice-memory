@@ -1,4 +1,4 @@
-import type { AudioSourceChannel } from '../outbound/audio-track-writer.port.js';
+import type { AudioSourceChannel } from '../outbound/audio-track-writer.port.ts';
 
 export interface RequestUploadCommand {
   userId: string;

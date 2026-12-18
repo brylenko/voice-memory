@@ -1,8 +1,8 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { randomUUID } from 'crypto';
-import type { TrackSummaries, ActionTask } from '../../audio-track/audio-track.entity.js';
-import { SummarizationPort, SummaryTemplate, SummarizationResult } from '../ports/summarization.port.js';
-import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ports/chat-completion.port.js';
+import type { TrackSummaries, ActionTask } from '../../audio-track/audio-track.entity.ts';
+import { SummarizationPort, SummaryTemplate, SummarizationResult } from '../ports/summarization.port.ts';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ports/chat-completion.port.ts';
 
 const NO_INVENT =
   'Use ONLY information from the transcript — do NOT invent dates, names, or placeholders like [TBD]. If something is not mentioned, simply omit it or leave the field empty.';

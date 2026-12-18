@@ -1,7 +1,10 @@
 # Follow-ups: chore/nest11-terminus
 
-Found in pre-PR review. Each one needs a decision, not just code.
+Open: none.
 
-- [ ] Decide what happens to outbox dead letters (`nest_outbox.dead_letters`). They are kept forever on purpose: a dead `billing.consume-minutes` message is unbilled usage, so purging on a timer is a money decision. Options: alert on new dead letters, a manual requeue/purge endpoint, or a long retention. `src/queue/outbox-retention.cron.ts:7` — trigger: a user blocks the bot → `notify.track-ready` fails 20 times → the row stays.
-- [ ] `src/streaming/live-track.service.ts:73` — live (watch) tracks are marked COMPLETED without writing `track.completed`: no minutes are charged (true before this PR too), and chunks are embedded after the commit, so an embedding failure leaves a COMPLETED track with no RAG chunks. Product question first: should live tracks be billed?
-- [ ] sdlc `spec-presence` gate fails on 47 files: 45 changed only in import specifiers (`.js`, `import type`), plus `src/queue/track-completed.event.ts` (constants only) and `src/audio-ingest/adapters/inbound/telegram/calendar-callback.service.ts` (one line now calls the shared `isCalendarTag`, covered by `calendar-tags.spec.ts`). Green needs either specs for files nobody changed the behaviour of, or an `ignore` rule in `sdlc.config.json`.
+Closed on this branch:
+
+- [x] Outbox dead letters: kept on purpose; `src/scripts/outbox-dead-letters.ts` lists, requeues and purges them by id (290f348).
+- [x] spec-presence gate: every changed file has a spec in `test/src`; the broken `src/scripts/backfill-tasks.ts` was deleted (4302bd0).
+- [x] Calendar buttons: `cal_db_link` uuid `LIKE`, missing decrypt and the webhook 500 (f5ee491, 0bdcb44); `cal_link` 16-char id lookup (f5ee491); buttons scoped to the caller's own tracks (4c3e0a6).
+- [x] Live (watch) tracks are billed: `LiveTrackService.finalize` stores the chunks first, then writes duration, COMPLETED and `track.completed` in one transaction; `notify.track-ready` skips tracks without a summary.

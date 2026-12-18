@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { EMBEDDING_PORT, type EmbeddingPort } from '../../../ai/ports/embedding.port.js';
-import { AudioChunkRepository } from '../../../audio-chunk/audio-chunk.repository.js';
-import type { MemoryContextPort, MemoryFact } from '../../application/ports/memory-context.port.js';
+import { EMBEDDING_PORT, type EmbeddingPort } from '../../../ai/ports/embedding.port.ts';
+import { AudioChunkRepository } from '../../../audio-chunk/audio-chunk.repository.ts';
+import type { MemoryContextPort, MemoryFact } from '../../application/ports/memory-context.port.ts';
 
 /** Cosine distance above which a chunk is considered unrelated noise. */
 const MAX_DISTANCE = 0.6;

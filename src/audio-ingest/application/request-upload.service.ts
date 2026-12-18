@@ -3,14 +3,14 @@ import {
   RequestUploadCommand,
   RequestUploadResult,
   RequestUploadUseCase,
-} from './ports/inbound/request-upload.use-case.js';
-import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../../billing/ports/balance-checker.port.js';
-import { AUDIO_STORAGE_PORT, type AudioStoragePort } from './ports/outbound/audio-storage.port.js';
+} from './ports/inbound/request-upload.use-case.ts';
+import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../../billing/ports/balance-checker.port.ts';
+import { AUDIO_STORAGE_PORT, type AudioStoragePort } from './ports/outbound/audio-storage.port.ts';
 import {
   AUDIO_TRACK_WRITER_PORT,
   type AudioTrackWriterPort,
-} from './ports/outbound/audio-track-writer.port.js';
-import { InsufficientBalanceError } from './errors.js';
+} from './ports/outbound/audio-track-writer.port.ts';
+import { InsufficientBalanceError } from './errors.ts';
 
 /**
  * Phase 1 of the direct-to-storage upload flow. Deliberately tiny and fast —
