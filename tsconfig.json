@@ -4,7 +4,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "lib": ["ES2022"],
-    "outDir": "dist",
+    // Type-checks src and test; only tsconfig.build.json emits (src → dist).
+    "noEmit": true,
     "rootDir": ".",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
