@@ -1,15 +1,8 @@
 /**
- * Outbox messages that ran out of retries (20 attempts) land in nest_outbox.dead_letters.
- * A dead `billing.consume-minutes` message is unbilled usage, so nothing deletes them on
- * a timer: look at them, fix the cause, then requeue or purge them by id.
- *
- * Usage (inside the app container):
- *   node dist/scripts/outbox-dead-letters.js list [--topic track.completed]
- *   node dist/scripts/outbox-dead-letters.js requeue <id> [<id> ...] | --all
- *   node dist/scripts/outbox-dead-letters.js purge <id> [<id> ...]
- *
- * Requeue only moves the message back to the outbox; the running server's relay
- * delivers it at its next poll (10s). Consumers that already succeeded skip it.
+ * Lists, requeues or purges outbox dead letters (run with no arguments for usage). A dead
+ * billing message is unbilled usage, so nothing deletes them on a timer. Requeue only moves a
+ * message back to the outbox: the running server's relay delivers it, and consumers that
+ * already succeeded skip it.
  */
 import 'reflect-metadata';
 import { pathToFileURL } from 'node:url';

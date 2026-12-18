@@ -540,7 +540,7 @@ A user hits the free gate first (track count). Once they upgrade, the minutes ga
   `UPDATE` inside the handler context's `processInTransaction(tx, ...)` to be
   charged exactly once.
   A message that fails 20 times stays in `nest_outbox.dead_letters` until someone
-  acts on it: `node dist/scripts/outbox-dead-letters.js list | requeue <id> | purge <id>`.
+  acts on it: `node dist/scripts/outbox-dead-letters.js` (no arguments prints its commands).
 - **Free-quota gate** — every user has a `freeTracksUsed` counter (DB column).
   After each successfully processed recording it is incremented automatically
   (both the HTTP upload path and the WebSocket live path). Set
