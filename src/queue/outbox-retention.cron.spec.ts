@@ -1,0 +1,12 @@
+import type { OutboxInbox } from '@nestjs/outbox';
+import { OutboxRetentionCron } from './outbox-retention.cron.js';
+
+describe('OutboxRetentionCron', () => {
+  it('prunes inbox records older than 30 days', async () => {
+    const inbox = { prune: jest.fn().mockResolvedValue(42) };
+
+    await new OutboxRetentionCron(inbox as unknown as OutboxInbox).run();
+
+    expect(inbox.prune).toHaveBeenCalledWith('30d');
+  });
+});
