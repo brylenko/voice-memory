@@ -50,13 +50,19 @@ export class TelegramWebhookController {
       // A failure must still answer 200: otherwise Telegram redelivers the same update.
       try {
         if (data.startsWith('cal_')) {
-          await this.calendarCallback.handle(cq.id, data, chatId, messageId);
+          // The button's payload is client-supplied; the caller is who Telegram says pressed it.
+          const caller = await this.userRepo.findOneBy({ telegramId: String(cq.from.id) });
+          if (caller) await this.calendarCallback.handle(cq.id, data, chatId, messageId, caller.id);
+          else await this.telegram.answerCallbackQuery(cq.id, '❓ Track not found');
         } else {
           await this.telegram.answerCallbackQuery(cq.id); // tag_noop and unknown buttons
         }
       } catch (error) {
-        this.logger.error(`callback ${data} failed`, error as Error);
-        await this.telegram.answerCallbackQuery(cq.id, '❌ Something went wrong, please try again.').catch(() => undefined);
+        // data is client-supplied: log only its action name
+        this.logger.error(`callback ${data.split(':')[0]} failed`, error as Error);
+        // The callback may already be answered ("Loading events..."), so tell the chat instead.
+        await this.telegram.sendMessage(chatId, '❌ Something went wrong, please try again.')
+          .catch((e) => this.logger.warn(`could not report the failure: ${(e as Error).message}`));
       }
       return { ok: true };
     }

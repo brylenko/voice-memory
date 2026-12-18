@@ -21,6 +21,7 @@ function setup(intent: unknown = { kind: 'recording', recordingType: RecordingTy
   const users = {
     manager: { query: jest.fn().mockResolvedValue(newUser ? [{ id: 'new-user' }] : []) },
     findOneByOrFail: jest.fn().mockResolvedValue({ id: 'u1' }),
+    findOneBy: jest.fn(async ({ telegramId }: { telegramId: string }) => (telegramId === '7' ? { id: 'u1' } : null)),
   };
   const controller = new TelegramWebhookController(
     ingest as never, transcription as never, classifier as never, rag as never,
@@ -126,10 +127,10 @@ describe('TelegramWebhookController', () => {
 
   it('routes calendar buttons to the calendar handler and acknowledges other buttons', async () => {
     const { calendar, telegram, controller } = setup();
-    const cq = (data: string) => ({ update_id: 3, callback_query: { id: 'q1', data, message: { message_id: 9, chat: { id: 100 } } } });
+    const cq = (data: string) => ({ update_id: 3, callback_query: { id: 'q1', from: { id: 7 }, data, message: { message_id: 9, chat: { id: 100 } } } });
 
     await controller.handleUpdate(cq('cal_events:call') as never);
-    expect(calendar.handle).toHaveBeenCalledWith('q1', 'cal_events:call', 100, 9);
+    expect(calendar.handle).toHaveBeenCalledWith('q1', 'cal_events:call', 100, 9, 'u1');
     expect(telegram.answerCallbackQuery).not.toHaveBeenCalled();
 
     await controller.handleUpdate(cq('tag_noop:x') as never);
@@ -142,9 +143,21 @@ describe('TelegramWebhookController', () => {
     calendar.handle.mockRejectedValue(new Error('db down'));
 
     await expect(controller.handleUpdate({
-      update_id: 4, callback_query: { id: 'q1', data: 'cal_events:t1', message: { message_id: 9, chat: { id: 100 } } },
+      update_id: 4, callback_query: { id: 'q1', from: { id: 7 }, data: 'cal_events:t1', message: { message_id: 9, chat: { id: 100 } } },
     } as never)).resolves.toEqual({ ok: true });
 
-    expect(telegram.answerCallbackQuery).toHaveBeenCalledWith('q1', '❌ Something went wrong, please try again.');
+    // The callback may already be answered, so the failure goes to the chat.
+    expect(telegram.sendMessage).toHaveBeenCalledWith(100, '❌ Something went wrong, please try again.');
+  });
+
+  it('does not run a calendar button for someone the bot does not know', async () => {
+    const { calendar, telegram, controller } = setup();
+
+    await controller.handleUpdate({
+      update_id: 5, callback_query: { id: 'q1', from: { id: 666 }, data: 'cal_db_link:aaaa1111:bbbb2222', message: { message_id: 9, chat: { id: 100 } } },
+    } as never);
+
+    expect(calendar.handle).not.toHaveBeenCalled();
+    expect(telegram.answerCallbackQuery).toHaveBeenCalledWith('q1', '❓ Track not found');
   });
 });

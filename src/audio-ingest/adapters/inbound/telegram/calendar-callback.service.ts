@@ -6,18 +6,20 @@ import { AudioTrackEntity } from '../../../../audio-track/audio-track.entity.ts'
 import { CALENDAR_TAG_PATTERNS, isCalendarTag } from '../../../../audio-track/calendar-tags.ts';
 import { GoogleCalendarService, CalendarEvent } from '../../../../google/google-calendar.service.ts';
 import { OAuthStateStore } from '../../../../google/oauth-state.store.ts';
-import { TelegramApiClient } from './telegram-api.client.ts';
+import { TelegramApiClient, htmlEscape } from './telegram-api.client.ts';
 import { EncryptionService } from '../../../../common/services/encryption.service.ts';
 
 // callback_data payload format (all ≤64 bytes):
-//   cal_events:<trackId>          → show events list (Google or DB fallback); userId resolved from track
+//   cal_events:<trackId>          → show events list (Google or DB fallback)
+// Anyone can send any callback_data, so every action works only on the caller's own tracks.
 //   cal_link:<trackId>:<eventId>  → link track to chosen Google event (eventId truncated to fit)
 //   cal_db_link:<trackId>:<dbId>  → link track to another DB track
-//   cal_connect:<userId>          → start OAuth flow
+//   cal_connect:<userId>          → start OAuth flow (for the caller; the id is ignored)
 //   cal_cancel:<messageId>        → dismiss the keyboard
 
 const MAX_EVENTS = 8;
 const MAX_DB_TRACKS = 8;
+const SHORT_ID = /^[0-9a-f]{8}$/; // cal_db_link ids: the first 8 hex chars of a uuid
 
 @Injectable()
 export class CalendarCallbackService {
@@ -37,24 +39,25 @@ export class CalendarCallbackService {
     data: string,
     chatId: number,
     messageId: number,
+    callerUserId: string,
   ): Promise<void> {
     const [action, ...rest] = data.split(':');
 
     switch (action) {
       case 'cal_connect':
-        await this.handleConnect(callbackQueryId, rest[0], chatId);
+        await this.handleConnect(callbackQueryId, callerUserId, chatId);
         break;
       case 'cal_events':
-        // rest[0]=trackId; userId resolved from track in DB
-        await this.handleShowEvents(callbackQueryId, rest[0], chatId, messageId);
+        // rest[0]=trackId
+        await this.handleShowEvents(callbackQueryId, rest[0], callerUserId, chatId, messageId);
         break;
       case 'cal_link':
         // rest[0]=trackId, rest[1..]=eventId (may contain colons)
-        await this.handleLink(callbackQueryId, rest[0], rest.slice(1).join(':'), chatId, messageId);
+        await this.handleLink(callbackQueryId, rest[0], rest.slice(1).join(':'), callerUserId, chatId, messageId);
         break;
       case 'cal_db_link':
         // rest[0]=trackId, rest[1]=refTrackId
-        await this.handleDbLink(callbackQueryId, rest[0], rest[1], chatId, messageId);
+        await this.handleDbLink(callbackQueryId, rest[0], rest[1], callerUserId, chatId, messageId);
         break;
       case 'cal_cancel':
         await this.telegram.answerCallbackQuery(callbackQueryId);
@@ -78,22 +81,17 @@ export class CalendarCallbackService {
   private async handleShowEvents(
     callbackQueryId: string,
     trackId: string,
+    userId: string,
     chatId: number,
     messageId: number,
   ): Promise<void> {
-    const track = await this.trackRepo.findOneBy({ id: trackId });
+    const track = await this.trackRepo.findOneBy({ id: trackId, userId });
     if (!track) {
       await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Track not found');
       return;
     }
-    const userId = track.userId;
 
-    const user = await this.userRepo
-      .createQueryBuilder('u')
-      .addSelect('u.googleAccessToken')
-      .addSelect('u.googleRefreshToken')
-      .where('u.id = :id', { id: userId })
-      .getOne();
+    const user = await this.loadGoogleUser(userId);
 
     if (user?.googleAccessToken) {
       await this.handleShowGoogleEvents(callbackQueryId, user, userId, trackId, chatId, messageId);
@@ -110,21 +108,8 @@ export class CalendarCallbackService {
     chatId: number,
     messageId: number,
   ): Promise<void> {
-    let accessToken = user.googleAccessToken!;
-    if (user.googleTokenExpiry && user.googleTokenExpiry < new Date()) {
-      try {
-        const refreshed = await this.calendar.refreshAccessToken(user.googleRefreshToken!);
-        accessToken = refreshed.accessToken;
-        await this.userRepo.update(userId, {
-          googleAccessToken: refreshed.accessToken,
-          googleTokenExpiry: refreshed.expiry,
-        });
-      } catch (err) {
-        this.logger.error(`Token refresh failed for user ${userId}: ${(err as Error).message}`);
-        await this.telegram.answerCallbackQuery(callbackQueryId, '⚠️ Token expired — please reconnect Google Calendar');
-        return;
-      }
-    }
+    const accessToken = await this.freshAccessToken(callbackQueryId, user, userId);
+    if (!accessToken) return;
 
     await this.telegram.answerCallbackQuery(callbackQueryId, 'Loading events...');
 
@@ -150,6 +135,32 @@ export class CalendarCallbackService {
     });
     keyboard.push([{ text: '✖️ Cancel', callback_data: `cal_cancel:${messageId}` }]);
     await this.telegram.editMessageReplyMarkup(chatId, messageId, keyboard);
+  }
+
+  private loadGoogleUser(userId: string): Promise<UserEntity | null> {
+    return this.userRepo
+      .createQueryBuilder('u')
+      .addSelect('u.googleAccessToken')
+      .addSelect('u.googleRefreshToken')
+      .where('u.id = :id', { id: userId })
+      .getOne();
+  }
+
+  /** The user's access token, refreshed when expired; null after telling the user to reconnect. */
+  private async freshAccessToken(callbackQueryId: string, user: UserEntity, userId: string): Promise<string | null> {
+    if (!user.googleTokenExpiry || user.googleTokenExpiry >= new Date()) return user.googleAccessToken!;
+    try {
+      const refreshed = await this.calendar.refreshAccessToken(user.googleRefreshToken!);
+      await this.userRepo.update(userId, {
+        googleAccessToken: refreshed.accessToken,
+        googleTokenExpiry: refreshed.expiry,
+      });
+      return refreshed.accessToken;
+    } catch (err) {
+      this.logger.error(`Token refresh failed for user ${userId}: ${(err as Error).message}`);
+      await this.telegram.answerCallbackQuery(callbackQueryId, '⚠️ Token expired — please reconnect Google Calendar');
+      return null;
+    }
   }
 
   private async handleShowDbEvents(
@@ -202,57 +213,58 @@ export class CalendarCallbackService {
   private async handleLink(
     callbackQueryId: string,
     trackId: string,
-    eventId: string,
+    eventIdPrefix: string,
+    userId: string,
     chatId: number,
     messageId: number,
   ): Promise<void> {
-    const track = await this.trackRepo.findOneBy({ id: trackId });
-    const userId = track?.userId;
+    const track = await this.trackRepo.findOneBy({ id: trackId, userId });
+    if (!track) {
+      await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Track not found');
+      return;
+    }
 
-    const user = userId ? await this.userRepo
-      .createQueryBuilder('u')
-      .addSelect('u.googleAccessToken')
-      .where('u.id = :id', { id: userId })
-      .getOne() : null;
+    const user = await this.loadGoogleUser(userId);
+    const accessToken = user?.googleAccessToken ? await this.freshAccessToken(callbackQueryId, user, userId) : null;
+    if (user?.googleAccessToken && !accessToken) return; // told to reconnect
 
-    let eventTitle = eventId;
-    if (user?.googleAccessToken) {
-      try {
-        const events = await this.calendar.getUpcomingEvents(user.googleAccessToken, MAX_EVENTS);
-        // callback_data carries only the first 16 chars of the id (Telegram's 64-byte limit)
-        const found = events.find((e) => e.id.startsWith(eventId));
-        if (found) {
-          eventId = found.id;
-          eventTitle = found.title;
-        }
-      } catch {
-        // best-effort; we still save the eventId
-      }
+    // callback_data carries only the first 16 chars of the id (Telegram's 64-byte limit)
+    const events = accessToken ? await this.calendar.getUpcomingEvents(accessToken, MAX_EVENTS) : [];
+    const event = events.find((e) => e.id.startsWith(eventIdPrefix));
+    if (!event) {
+      await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Event not found — please pick again');
+      return;
     }
 
     await this.trackRepo.update(trackId, {
-      calendarEventId: eventId,
-      calendarEventTitle: eventTitle,
+      calendarEventId: event.id,
+      calendarEventTitle: event.title,
     });
 
-    this.logger.log(`Track ${trackId} linked to calendar event ${eventId} ("${eventTitle}")`);
+    this.logger.log(`Track ${trackId} linked to calendar event ${event.id}`);
 
-    await this.telegram.answerCallbackQuery(callbackQueryId, `✅ Linked to: ${eventTitle}`);
+    await this.telegram.answerCallbackQuery(callbackQueryId, `✅ Linked to: ${event.title}`);
     await this.telegram.editMessageReplyMarkup(chatId, messageId, null);
-    await this.telegram.sendMessage(chatId, `📅 Recording linked to event: <b>${eventTitle}</b>`, 'HTML');
+    await this.telegram.sendMessage(chatId, `📅 Recording linked to event: <b>${htmlEscape(event.title)}</b>`, 'HTML');
   }
 
   private async handleDbLink(
     callbackQueryId: string,
     trackIdShort: string,
     refTrackIdShort: string,
+    userId: string,
     chatId: number,
     messageId: number,
   ): Promise<void> {
-    // IDs were truncated to 8 chars — find by prefix
-    // id is a uuid column: Postgres has no LIKE for uuid, so compare its text form
-    const track = await this.trackRepo.createQueryBuilder('t').where('t.id::text LIKE :p', { p: `${trackIdShort}%` }).getOne();
-    const ref = await this.trackRepo.createQueryBuilder('t').where('t.id::text LIKE :p', { p: `${refTrackIdShort}%` }).getOne();
+    // IDs were truncated to 8 chars — find the caller's track by prefix
+    const findOwn = async (short: string) => SHORT_ID.test(short ?? '')
+      ? this.trackRepo.createQueryBuilder('t')
+        .where('t.id::text LIKE :p', { p: `${short}%` }) // uuid has no LIKE; compare its text form
+        .andWhere('t."userId" = :userId', { userId })
+        .getOne()
+      : null;
+    const track = await findOwn(trackIdShort);
+    const ref = track && await findOwn(refTrackIdShort);
     if (!track || !ref) {
       await this.telegram.answerCallbackQuery(callbackQueryId, '❓ Track not found');
       return;
@@ -260,20 +272,19 @@ export class CalendarCallbackService {
     const trackId = track.id;
     const refTrackId = ref.id;
 
-    const { summaries } = this.encryption.decryptTrack(ref);
-    const label = summaries?.executive
-      ? (summaries.executive as string).slice(0, 60)
-      : ref.createdAt.toLocaleDateString('en-GB');
+    // Summaries are encrypted at rest: the stored title is the date, the summary only goes to the owner's chat.
+    const dateLabel = `Recording of ${ref.createdAt.toLocaleDateString('en-GB')}`;
+    const executive = this.encryption.decryptTrack(ref).summaries?.executive as string | undefined;
 
     await this.trackRepo.update(trackId, {
       calendarEventId: refTrackId,
-      calendarEventTitle: label,
+      calendarEventTitle: dateLabel,
     });
 
-    this.logger.log(`Track ${trackId} linked to DB track ${refTrackId} ("${label}")`);
+    this.logger.log(`Track ${trackId} linked to DB track ${refTrackId}`);
     await this.telegram.answerCallbackQuery(callbackQueryId, `✅ Linked`);
     await this.telegram.editMessageReplyMarkup(chatId, messageId, null);
-    await this.telegram.sendMessage(chatId, `📂 Recording linked to: ${label}`);
+    await this.telegram.sendMessage(chatId, `📂 Recording linked to: ${executive ? executive.slice(0, 60) : dateLabel}`);
   }
 }
 

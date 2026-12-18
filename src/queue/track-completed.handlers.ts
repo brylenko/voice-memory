@@ -4,7 +4,7 @@ import { OnOutboxMessage } from '@nestjs/outbox';
 import type { Repository } from 'typeorm';
 import { AudioTrackEntity, type TrackSummaries } from '../audio-track/audio-track.entity.ts';
 import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/balance-checker.port.ts';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.ts';
+import { TelegramApiClient, htmlEscape } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.ts';
 import { NotificationService } from '../notification/notification.service.ts';
 import { EncryptionService } from '../common/services/encryption.service.ts';
 import { isCalendarTag } from '../audio-track/calendar-tags.ts';
@@ -73,10 +73,6 @@ export class TrackCompletedHandlers {
       this.logger.error(`[${trackId}] transcript send failed: ${(sendErr as Error).message}`);
     }
   }
-}
-
-function htmlEscape(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 
