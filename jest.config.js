@@ -13,5 +13,7 @@ export default {
   moduleNameMapper: { '^(\\.{1,2}/.*)\\.js$': '$1' },
   transform: { '^.+\\.ts$': ['ts-jest', { useESM: true }] },
   coverageDirectory: 'coverage',
+  // json-summary feeds the sdlc verify coverage gate; the rest are Jest's defaults.
+  coverageReporters: ['clover', 'json', 'json-summary', 'lcov', 'text'],
   collectCoverageFrom: ['src/**/*.ts', '!src/**/index.ts'],
 };
