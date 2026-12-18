@@ -5,23 +5,23 @@ import {
   OnGatewayConnection,
   OnGatewayDisconnect,
 } from '@nestjs/websockets';
-import { Server, WebSocket } from 'ws';
+import { type Server, WebSocket } from 'ws';
 import { Readable } from 'stream';
 import { IncomingMessage } from 'http';
 import { URL } from 'url';
 import {
   STREAMING_TRANSCRIPTION_PORT,
-  StreamingTranscriptionPort,
-} from '../ai/ports/streaming-transcription.port';
+  type StreamingTranscriptionPort,
+} from '../ai/ports/streaming-transcription.port.js';
 import {
   UTTERANCE_TRANSCRIPTION_PORT,
-  UtteranceTranscriptionPort,
-} from '../ai/ports/utterance-transcription.port';
-import { DeviceUserResolver } from '../user/device-user.resolver';
-import { finalUtterancesAsDeltas, LiveSessionOptions, parseLiveSessionOptions } from './live-session-options';
-import { LiveTrackService } from './live-track.service';
-import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service';
-import { aiErrorCode } from '../ai/ai-availability';
+  type UtteranceTranscriptionPort,
+} from '../ai/ports/utterance-transcription.port.js';
+import { DeviceUserResolver } from '../user/device-user.resolver.js';
+import { finalUtterancesAsDeltas, LiveSessionOptions, parseLiveSessionOptions } from './live-session-options.js';
+import { LiveTrackService } from './live-track.service.js';
+import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service.js';
+import { aiErrorCode } from '../ai/ai-availability.js';
 
 interface TranscriptDelta   { type: 'transcript'; text: string; }
 interface DoneEvent         { type: 'done'; fullText: string; trackId: string; }

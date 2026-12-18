@@ -1,8 +1,8 @@
-import type { ChatMessage } from '../../ai/ports/chat-completion.port';
-import { SKIP_TOKEN } from './answer-gate';
-import type { HeardUtterance } from './conversation-window';
-import type { MemoryFact } from './ports/memory-context.port';
-import { AssistantTopicId, topicRules } from './assistant-topic';
+import type { ChatMessage } from '../../ai/ports/chat-completion.port.js';
+import { SKIP_TOKEN } from './answer-gate.js';
+import type { HeardUtterance } from './conversation-window.js';
+import type { MemoryFact } from './ports/memory-context.port.js';
+import { AssistantTopicId, topicRules } from './assistant-topic.js';
 
 /** Length of an unsolicited hint: readable at a glance on a round watch face. */
 export const SHORT_ANSWER_CHARS = 220;

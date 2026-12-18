@@ -2,10 +2,10 @@ import { Body, Controller, HttpCode, HttpStatus, Inject, Post, Req, UseGuards } 
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import type { Request } from 'express';
-import { RagService } from './rag.service';
-import { AskDto } from './dto/ask.dto';
-import { DeviceAuthGuard } from '../audio-ingest/adapters/inbound/http/device-auth.guard';
-import { UserEntity } from '../user/user.entity';
+import { RagService } from './rag.service.js';
+import { AskDto } from './dto/ask.dto.js';
+import { DeviceAuthGuard } from '../audio-ingest/adapters/inbound/http/device-auth.guard.js';
+import { UserEntity } from '../user/user.entity.js';
 
 @Controller('api/search')
 export class SearchController {

@@ -2,13 +2,13 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import WebSocket from 'ws';
 import type { Readable } from 'stream';
-import { AsyncQueue } from '../../common/services/async-queue';
-import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability';
+import { AsyncQueue } from '../../common/services/async-queue.js';
+import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.js';
 import type {
   UtteranceEvent,
   UtteranceTranscriptionOptions,
   UtteranceTranscriptionPort,
-} from '../ports/utterance-transcription.port';
+} from '../ports/utterance-transcription.port.js';
 
 const REALTIME_URL = 'wss://api.openai.com/v1/realtime?intent=transcription';
 /** After the client says "end", wait at most this long for the last turn's transcript. */

@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OpenAiService } from '../../common/services/openai.service';
-import { AiAvailabilityService, isQuotaError } from '../ai-availability';
+import { OpenAiService } from '../../common/services/openai.service.js';
+import { AiAvailabilityService, isQuotaError } from '../ai-availability.js';
 
 const PROBE_INTERVAL_MS = 5 * 60_000;
 

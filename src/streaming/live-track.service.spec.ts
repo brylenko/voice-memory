@@ -1,5 +1,5 @@
-import { AudioTrackStatus } from '../audio-track/audio-track.entity';
-import { LiveTrackService } from './live-track.service';
+import { AudioTrackStatus } from '../audio-track/audio-track.entity.js';
+import { LiveTrackService } from './live-track.service.js';
 
 describe('LiveTrackService.finalize', () => {
   it('closes an empty session without any AI call and marks tags as processed', async () => {

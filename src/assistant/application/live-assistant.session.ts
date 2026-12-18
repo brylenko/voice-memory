@@ -1,16 +1,16 @@
 import { randomUUID } from 'crypto';
-import type { ChatStreamPort } from '../../ai/ports/chat-stream.port';
-import { gateAnswer } from './answer-gate';
-import { aiErrorCode } from '../../ai/ai-availability';
-import { buildAssistantMessages, MAX_ANSWER_CHARS } from './assistant-prompt';
-import { ConversationWindow } from './conversation-window';
-import { EchoGuard } from './echo-guard';
-import type { AssistantTopicId } from './assistant-topic';
-import { currentRequestStart } from './assistant-prompt';
-import { detectMemoryIntent } from './memory-intent';
-import type { MemoryRecallPort } from './ports/memory-recall.port';
-import { stripDeltaMarkup, toPlainText } from './plain-text';
-import type { MemoryContextPort, MemoryFact } from './ports/memory-context.port';
+import type { ChatStreamPort } from '../../ai/ports/chat-stream.port.js';
+import { gateAnswer } from './answer-gate.js';
+import { aiErrorCode } from '../../ai/ai-availability.js';
+import { buildAssistantMessages, MAX_ANSWER_CHARS } from './assistant-prompt.js';
+import { ConversationWindow } from './conversation-window.js';
+import { EchoGuard } from './echo-guard.js';
+import type { AssistantTopicId } from './assistant-topic.js';
+import { currentRequestStart } from './assistant-prompt.js';
+import { detectMemoryIntent } from './memory-intent.js';
+import type { MemoryRecallPort } from './ports/memory-recall.port.js';
+import { stripDeltaMarkup, toPlainText } from './plain-text.js';
+import type { MemoryContextPort, MemoryFact } from './ports/memory-context.port.js';
 
 /**
  * - `auto`   — answer on its own whenever the latest utterance deserves it

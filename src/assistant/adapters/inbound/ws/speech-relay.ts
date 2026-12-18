@@ -1,6 +1,6 @@
-import type { SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port';
-import { SPEECH_PCM_FORMAT } from '../../../../ai/ports/speech-synthesis.port';
-import { aiErrorCode } from '../../../../ai/ai-availability';
+import type { SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port.js';
+import { SPEECH_PCM_FORMAT } from '../../../../ai/ports/speech-synthesis.port.js';
+import { aiErrorCode } from '../../../../ai/ai-availability.js';
 
 export type SpeechEvent =
   | { type: 'speech.start'; id: string; encoding: string; sampleRate: number; channels: number }

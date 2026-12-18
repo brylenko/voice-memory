@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AudioTrackEntity, AudioTrackStatus } from '../../../../audio-track/audio-track.entity';
+import { AudioTrackEntity, AudioTrackStatus } from '../../../../audio-track/audio-track.entity.js';
 import {
   AudioTrackWriterPort,
   CreateTrackInput,
-} from '../../../application/ports/outbound/audio-track-writer.port';
+} from '../../../application/ports/outbound/audio-track-writer.port.js';
 
 @Injectable()
 export class TypeOrmAudioTrackWriterAdapter implements AudioTrackWriterPort {

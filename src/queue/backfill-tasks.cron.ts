@@ -4,19 +4,19 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 import { Repository } from 'typeorm';
 import { randomUUID } from 'crypto';
-import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../audio-track/audio-track.entity';
-import type { ActionTask } from '../audio-track/audio-track.entity';
-import { CHAT_COMPLETION_PORT, ChatCompletionPort } from '../ai/ports/chat-completion.port';
-import { SUMMARIZATION_PORT, SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port';
-import { EncryptionService } from '../common/services/encryption.service';
+import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../audio-track/audio-track.entity.js';
+import type { ActionTask } from '../audio-track/audio-track.entity.js';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ai/ports/chat-completion.port.js';
+import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
+import { EncryptionService } from '../common/services/encryption.service.js';
 import {
   AUDIO_PROCESSING_QUEUE_PORT,
-  AudioProcessingQueuePort,
-} from '../audio-ingest/application/ports/outbound/audio-processing-queue.port';
+  type AudioProcessingQueuePort,
+} from '../audio-ingest/application/ports/outbound/audio-processing-queue.port.js';
 import {
   AUDIO_STORAGE_PORT,
-  AudioStoragePort,
-} from '../audio-ingest/application/ports/outbound/audio-storage.port';
+  type AudioStoragePort,
+} from '../audio-ingest/application/ports/outbound/audio-storage.port.js';
 
 // C3: re-enqueue tracks whose Redis job was lost (DB ok, queue empty).
 const STALE_INITIALIZED_THRESHOLD_MS = 5 * 60 * 1000; // 5 minutes

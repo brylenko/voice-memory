@@ -1,4 +1,4 @@
-import { ConversationWindow } from './conversation-window';
+import { ConversationWindow } from './conversation-window.js';
 
 const u = (id: string, text: string) => ({ id, text, at: new Date() });
 

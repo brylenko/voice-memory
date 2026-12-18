@@ -1,4 +1,4 @@
-import { AiAvailabilityService, AiUnavailableError, aiErrorCode, isQuotaError } from './ai-availability';
+import { AiAvailabilityService, AiUnavailableError, aiErrorCode, isQuotaError } from './ai-availability.js';
 
 describe('AiAvailabilityService', () => {
   it('reports unavailable during the cooldown, then recovers on its own', () => {

@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { toFile } from 'openai/uploads';
-import { OpenAiService } from '../../common/services/openai.service';
-import { TranscriptionPort } from '../ports/transcription.port';
+import { OpenAiService } from '../../common/services/openai.service.js';
+import { TranscriptionPort } from '../ports/transcription.port.js';
 
 @Injectable()
 export class OpenAiTranscriptionAdapter implements TranscriptionPort {

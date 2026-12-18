@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { BalanceCheckerPort } from '../ports/balance-checker.port';
+import { BalanceCheckerPort } from '../ports/balance-checker.port.js';
 
 /**
  * Mock. Always reports a generous balance and only logs consumption instead

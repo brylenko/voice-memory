@@ -1,4 +1,4 @@
-import { stripDeltaMarkup, toPlainText } from './plain-text';
+import { stripDeltaMarkup, toPlainText } from './plain-text.js';
 
 describe('toPlainText', () => {
   it('removes bold, code and headings but keeps lists and line breaks', () => {

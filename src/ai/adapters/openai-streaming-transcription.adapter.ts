@@ -5,7 +5,7 @@ import type { Readable } from 'stream';
 import type {
   StreamingTranscriptionPort,
   StreamingTranscriptionOptions,
-} from '../ports/streaming-transcription.port';
+} from '../ports/streaming-transcription.port.js';
 
 const REALTIME_URL = `wss://api.openai.com/v1/realtime?intent=transcription`;
 

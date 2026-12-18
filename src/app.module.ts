@@ -3,22 +3,25 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
+import { OutboxModule, OutboxStorage } from '@nestjs/outbox';
+import { PostgresOutboxStore, fromTypeOrm } from '@nestjs/outbox/postgres';
+import { DataSource } from 'typeorm';
 import { createTraceMiddleware } from 'loopwarden/nestjs';
-import configuration from './config/configuration';
-import { AudioTrackEntity } from './audio-track/audio-track.entity';
-import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity';
-import { UserEntity } from './user/user.entity';
-import { AudioIngestModule } from './audio-ingest/audio-ingest.module';
-import { QueueModule } from './queue/queue.module';
-import { RagModule } from './rag/rag.module';
-import { NotificationModule } from './notification/notification.module';
-import { CommonModule } from './common/common.module';
-import { AiModule } from './ai/ai.module';
-import { BillingModule } from './billing/billing.module';
-import { StreamingModule } from './streaming/streaming.module';
-import { HealthModule } from './health/health.module';
-import { AssistantModule } from './assistant/assistant.module';
-import { MemoryModule } from './memory/memory.module';
+import configuration from './config/configuration.js';
+import { AudioTrackEntity } from './audio-track/audio-track.entity.js';
+import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity.js';
+import { UserEntity } from './user/user.entity.js';
+import { AudioIngestModule } from './audio-ingest/audio-ingest.module.js';
+import { QueueModule } from './queue/queue.module.js';
+import { RagModule } from './rag/rag.module.js';
+import { NotificationModule } from './notification/notification.module.js';
+import { CommonModule } from './common/common.module.js';
+import { AiModule } from './ai/ai.module.js';
+import { BillingModule } from './billing/billing.module.js';
+import { StreamingModule } from './streaming/streaming.module.js';
+import { HealthModule } from './health/health.module.js';
+import { AssistantModule } from './assistant/assistant.module.js';
+import { MemoryModule } from './memory/memory.module.js';
 
 @Module({
   controllers: [],
@@ -52,6 +55,8 @@ import { MemoryModule } from './memory/memory.module';
       }),
     }),
     ScheduleModule.forRoot(),
+    // Producers call outbox.notify() after commit, so the poll only catches what a crash left behind.
+    OutboxModule.forRoot({ isGlobal: true, relay: { pollInterval: '10s' } }),
     CommonModule,
     AiModule,
     BillingModule,
@@ -64,11 +69,21 @@ import { MemoryModule } from './memory/memory.module';
     AssistantModule,
     MemoryModule,
   ],
+  providers: [
+    {
+      // Outbox messages and consumer inbox live in the "nest_outbox" schema, created by
+      // the OutboxSchema migration (migrate: false — schema changes go through migrations).
+      provide: PostgresOutboxStore,
+      inject: [DataSource, OutboxStorage],
+      useFactory: (dataSource: DataSource, storage: OutboxStorage) =>
+        new PostgresOutboxStore({ executor: fromTypeOrm(dataSource), migrate: false }, storage),
+    },
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(createTraceMiddleware({ label: 'api' }))
-      .forRoutes('*');
+      .forRoutes('{*splat}');
   }
 }

@@ -1,8 +1,8 @@
 import { Inject, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { S3_CLIENT } from '../../common/services/s3-client.provider';
-import { AudioRetrievalPort } from '../ports/audio-retrieval.port';
+import { S3_CLIENT } from '../../common/services/s3-client.provider.js';
+import { AudioRetrievalPort } from '../ports/audio-retrieval.port.js';
 
 /** Counterpart to S3AudioStorageAdapter: storageKey is an S3 object key. */
 @Injectable()

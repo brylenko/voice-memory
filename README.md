@@ -513,8 +513,10 @@ Not served in production — the static middleware is only mounted when `ENV=dev
   as upload, body: `{ query }`. `userId` is resolved from the serial — no
   user id in the request body. Returns the grounded answer, the resolved date
   window, and the source chunks used.
-- `GET /health` — returns `{ status: "ok" }` after a live DB ping. Used by
-  orchestrators (ECS/k8s) to distinguish "up" from "up but broken".
+- `GET /health` — Terminus check: pings Postgres and Redis (Bull's job store),
+  reports event-loop lag as info. `200 { status: "ok", info, error, details }`,
+  or `503` naming the failed dependency in `error`. Used by orchestrators
+  (ECS/k8s) to distinguish "up" from "up but broken".
 
 ## Path to production — known gaps, ranked by severity
 
@@ -531,8 +533,12 @@ A user hits the free gate first (track count). Once they upgrade, the minutes ga
   999 minutes and only logs consumption instead of persisting it. Set
   `BILLING_DRIVER=real` and implement a real adapter backed by a
   `wallets`/`subscriptions` table and a payment-provider webhook (Stripe etc.)
-  for top-ups. The consume logic in `AudioProcessorProcessor` is already wired
-  correctly — only the adapter needs replacing.
+  for top-ups. The consume logic is already wired: `AudioProcessorProcessor`
+  writes a `track.completed` outbox message in the transaction that completes
+  the track, and `TrackCompletedHandlers.consumeMinutes` charges it. Delivery
+  is at-least-once, so a real adapter writing to Postgres should do its
+  `UPDATE` inside the handler context's `processInTransaction(tx, ...)` to be
+  charged exactly once.
 - **Free-quota gate** — every user has a `freeTracksUsed` counter (DB column).
   After each successfully processed recording it is incremented automatically
   (both the HTTP upload path and the WebSocket live path). Set

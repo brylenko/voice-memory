@@ -3,17 +3,17 @@ import {
   CompleteUploadCommand,
   CompleteUploadResult,
   CompleteUploadUseCase,
-} from './ports/inbound/complete-upload.use-case';
+} from './ports/inbound/complete-upload.use-case.js';
 import {
   AUDIO_TRACK_WRITER_PORT,
-  AudioTrackWriterPort,
-} from './ports/outbound/audio-track-writer.port';
+  type AudioTrackWriterPort,
+} from './ports/outbound/audio-track-writer.port.js';
 import {
   AUDIO_PROCESSING_QUEUE_PORT,
-  AudioProcessingQueuePort,
-} from './ports/outbound/audio-processing-queue.port';
-import { TrackAlreadyProcessingError, TrackNotFoundError, TrackOwnershipError } from './errors';
-import { AudioTrackStatus } from '../../audio-track/audio-track.entity';
+  type AudioProcessingQueuePort,
+} from './ports/outbound/audio-processing-queue.port.js';
+import { TrackAlreadyProcessingError, TrackNotFoundError, TrackOwnershipError } from './errors.js';
+import { AudioTrackStatus } from '../../audio-track/audio-track.entity.js';
 
 @Injectable()
 export class CompleteUploadService implements CompleteUploadUseCase {

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { OpenAiService } from '../../common/services/openai.service';
-import { EmbeddingPort } from '../ports/embedding.port';
+import { OpenAiService } from '../../common/services/openai.service.js';
+import { EmbeddingPort } from '../ports/embedding.port.js';
 
 @Injectable()
 export class OpenAiEmbeddingAdapter implements EmbeddingPort {

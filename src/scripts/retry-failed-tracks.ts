@@ -9,8 +9,8 @@
  */
 
 import 'reflect-metadata';
-import { dataSource } from '../data-source';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity';
+import { dataSource } from '../data-source.js';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
 import Queue from 'bull';
 
 const userId = process.argv.find((a) => a.startsWith('--userId='))?.split('=')[1];

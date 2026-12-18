@@ -1,6 +1,6 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
-import type { TaggingPort, TaggingResult } from '../ports/tagging.port';
-import { CHAT_COMPLETION_PORT, ChatCompletionPort } from '../ports/chat-completion.port';
+import type { TaggingPort, TaggingResult } from '../ports/tagging.port.js';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ports/chat-completion.port.js';
 
 const SYSTEM_PROMPT = `Analyze the transcript and extract only genuinely important, non-obvious information that someone must not miss.
 

@@ -1,11 +1,11 @@
-import { IngestAudioService } from './ingest-audio.service';
-import { InsufficientBalanceError } from './errors';
-import type { AudioMetadataPort } from './ports/outbound/audio-metadata.port';
-import type { BalanceCheckerPort } from '../../billing/ports/balance-checker.port';
-import type { AudioStoragePort } from './ports/outbound/audio-storage.port';
-import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port';
-import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port';
-import type { AudioTrackEntity } from '../../audio-track/audio-track.entity';
+import { IngestAudioService } from './ingest-audio.service.js';
+import { InsufficientBalanceError } from './errors.js';
+import type { AudioMetadataPort } from './ports/outbound/audio-metadata.port.js';
+import type { BalanceCheckerPort } from '../../billing/ports/balance-checker.port.js';
+import type { AudioStoragePort } from './ports/outbound/audio-storage.port.js';
+import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port.js';
+import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port.js';
+import type { AudioTrackEntity } from '../../audio-track/audio-track.entity.js';
 
 const TRACK_ID = 'track-uuid-001';
 const USER_ID = 'user-uuid-001';

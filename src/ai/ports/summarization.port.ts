@@ -1,4 +1,4 @@
-import type { TrackSummaries } from '../../audio-track/audio-track.entity';
+import type { TrackSummaries } from '../../audio-track/audio-track.entity.js';
 
 export enum SummaryTemplate {
   Meeting   = 'meeting',

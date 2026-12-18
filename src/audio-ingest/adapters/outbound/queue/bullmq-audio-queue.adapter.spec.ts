@@ -1,4 +1,4 @@
-import { BullMqAudioQueueAdapter } from './bullmq-audio-queue.adapter';
+import { BullMqAudioQueueAdapter } from './bullmq-audio-queue.adapter.js';
 import type { Queue } from 'bull';
 
 function makeAdapter() {

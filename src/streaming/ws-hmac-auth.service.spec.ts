@@ -1,4 +1,4 @@
-import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service';
+import { WsHmacAuthService, WsAuthError } from './ws-hmac-auth.service.js';
 import { ConfigService } from '@nestjs/config';
 import { createHmac } from 'crypto';
 

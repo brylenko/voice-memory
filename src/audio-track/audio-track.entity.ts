@@ -6,8 +6,9 @@ import {
   ManyToOne,
   JoinColumn,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
-import { UserEntity } from '../user/user.entity';
+import { UserEntity } from '../user/user.entity.js';
 
 export interface ActionTask {
   id: string;
@@ -51,7 +52,10 @@ export class AudioTrackEntity {
 
   @ManyToOne(() => UserEntity, (u) => u.tracks)
   @JoinColumn({ name: 'userId' })
-  user: UserEntity;
+  // Relation<> keeps emitDecoratorMetadata from reading UserEntity at class
+  // definition: the two entities import each other, and under ESM that read
+  // would hit the class before its module has initialised.
+  user: Relation<UserEntity>;
 
   /** Physical device serial, when the channel is 'iot-device'; null for other channels. */
   @Column({ type: 'varchar', nullable: true })

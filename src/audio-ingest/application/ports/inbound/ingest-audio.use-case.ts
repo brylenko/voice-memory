@@ -1,4 +1,4 @@
-import type { AudioSourceChannel } from '../outbound/audio-track-writer.port';
+import type { AudioSourceChannel } from '../outbound/audio-track-writer.port.js';
 
 export interface IngestAudioCommand {
   userId: string;
