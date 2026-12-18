@@ -6,7 +6,7 @@ function setup(opts: {
 } = {}) {
   const userQb: Record<string, jest.Mock> = {};
   for (const m of ['addSelect', 'where']) userQb[m] = jest.fn(() => userQb);
-  userQb.getOne = jest.fn().mockResolvedValue(opts.user ?? null);
+  userQb.getOne = jest.fn().mockResolvedValue(opts.user ? { id: 'u1', ...opts.user } : null);
   const users = { createQueryBuilder: jest.fn(() => userQb), update: jest.fn().mockResolvedValue(undefined) };
 
   const trackQb: Record<string, jest.Mock> = {};
@@ -54,7 +54,7 @@ describe('CalendarCallbackService', () => {
   it('cal_connect sends a Google sign-in link bound to a one-time state', async () => {
     const { service, oauthState, telegram } = setup();
 
-    await service.handle('q1', 'cal_connect:u1', 100, 9, 'u1');
+    await service.handle('q1', 'cal_connect', 100, 9, 'u1');
 
     expect(oauthState.generate).toHaveBeenCalledWith('u1');
     expect(telegram.sendMessage).toHaveBeenCalledWith(100, '🔗 Connect Google Calendar via this link:\nhttps://accounts.google.com/auth?state=s1');
@@ -71,7 +71,7 @@ describe('CalendarCallbackService', () => {
     expect(sql).toContain('tag ~* :pat0');
     expect(params.pat0).toBe('^call$');
     const keyboard = telegram.editMessageReplyMarkup.mock.calls[0][2];
-    expect(labels(keyboard)).toEqual(['cal_db_link:track-1:abcdef12', 'cal_connect:u1', 'cal_cancel:9']);
+    expect(labels(keyboard)).toEqual(['cal_db_link:track-1:abcdef12', 'cal_connect', 'cal_cancel:9']);
     expect(keyboard[0][0].text).toContain('interview');
   });
 
@@ -81,7 +81,7 @@ describe('CalendarCallbackService', () => {
     await service.handle('q1', 'cal_events:track-1', 100, 9, 'u1');
 
     expect(telegram.sendMessage).toHaveBeenCalledWith(100, '📂 No meeting recordings in archive yet.');
-    expect(labels(telegram.editMessageReplyMarkup.mock.calls[0][2])).toEqual(['cal_connect:u1', 'cal_cancel:9']);
+    expect(labels(telegram.editMessageReplyMarkup.mock.calls[0][2])).toEqual(['cal_connect', 'cal_cancel:9']);
   });
 
   it('cal_events with Google lists upcoming events', async () => {
