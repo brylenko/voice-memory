@@ -1,21 +1,20 @@
 import { InjectQueue, OnQueueFailed, Process, Processor } from '@nestjs/bull';
 import { Inject, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { type EntityManager, Repository } from 'typeorm';
 import type { Job, Queue } from 'bull';
-import { AudioTrackEntity, AudioTrackStatus, TrackSummaries } from '../audio-track/audio-track.entity.js';
+import { Outbox } from '@nestjs/outbox';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
 import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
-import { NotificationService } from '../notification/notification.service.js';
 import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.js';
 import { AUDIO_RETRIEVAL_PORT, type AudioRetrievalPort } from './ports/audio-retrieval.port.js';
 import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../ai/ports/transcription.port.js';
 import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
 import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
-import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/balance-checker.port.js';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
 import type { AudioProcessingJob } from './audio-processing-job.interface.js';
 import { UserEntity } from '../user/user.entity.js';
 import { EncryptionService } from '../common/services/encryption.service.js';
+import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.handlers.js';
 
 @Processor('audio-processing')
 export class AudioProcessorProcessor {
@@ -27,15 +26,13 @@ export class AudioProcessorProcessor {
     @InjectRepository(UserEntity)
     private readonly userRepo: Repository<UserEntity>,
     private readonly chunkRepo: AudioChunkRepository,
-    private readonly notifications: NotificationService,
     @InjectQueue('audio-processing') private readonly queue: Queue,
     @Inject(AUDIO_RETRIEVAL_PORT) private readonly retrieval: AudioRetrievalPort,
     @Inject(TRANSCRIPTION_PORT) private readonly transcription: TranscriptionPort,
     @Inject(EMBEDDING_PORT) private readonly embedding: EmbeddingPort,
     @Inject(SUMMARIZATION_PORT) private readonly summarization: SummarizationPort,
-    @Inject(BALANCE_CHECKER_PORT) private readonly balance: BalanceCheckerPort,
-    private readonly telegram: TelegramApiClient,
     private readonly encryption: EncryptionService,
+    private readonly outbox: Outbox<EntityManager>,
   ) {}
 
   @Process({ name: 'process-audio-track', concurrency: 5 })
@@ -111,6 +108,13 @@ export class AudioProcessorProcessor {
           `UPDATE users SET "freeTracksUsed" = "freeTracksUsed" + 1 WHERE id = $1`,
           [rows[0].userId],
         );
+        // Billing and the user notification commit with the status change:
+        // TrackCompletedHandlers run them after the commit, with retries.
+        await this.outbox.add<TrackCompletedPayload>(tx, {
+          topic: TRACK_COMPLETED_TOPIC,
+          key: trackId,
+          payload: { trackId },
+        });
         return true;
       });
 
@@ -121,35 +125,7 @@ export class AudioProcessorProcessor {
         return;
       }
 
-      const consumedMinutes = Math.ceil(track.duration / 60);
-      await this.balance.consumeMinutes(track.userId, consumedMinutes);
-      this.logger.log(`[${trackId}] F: consumed ${consumedMinutes} min for user ${track.userId}`);
-
-      if (track.telegramChatId) {
-        this.logger.log(`[${trackId}] F: sending results to telegram chat ${track.telegramChatId}`);
-        const summaryText = formatSummaries(summaries, tags, track);
-        const calendarButtons = buildCalendarKeyboard(tags, trackId);
-        try {
-          if (calendarButtons.length > 0) {
-            await this.telegram.sendMessageWithKeyboard(track.telegramChatId, summaryText, calendarButtons, 'HTML');
-          } else {
-            await this.telegram.sendMessage(track.telegramChatId, summaryText, 'HTML', track.telegramMessageId ?? undefined);
-          }
-        } catch (sendErr) {
-          this.logger.error(`[${trackId}] HTML send failed (${(sendErr as Error).message}), retrying as plain text`);
-          await this.telegram.sendMessage(track.telegramChatId, formatSummariesPlain(summaries, tags, track));
-        }
-        try {
-          await this.telegram.sendMessage(
-            track.telegramChatId,
-            `📄 Transcript\n\n${fullText}`,
-          );
-        } catch (sendErr) {
-          this.logger.error(`[${trackId}] transcript send failed: ${(sendErr as Error).message}`);
-        }
-      } else {
-        await this.notifications.sendPushNotification(track.userId, trackId, 'Your meeting summary is ready');
-      }
+      this.outbox.notify();
     } catch (error) {
       this.logger.error(`[${trackId}] failed on attempt ${job.attemptsMade + 1}: ${(error as Error).message}`);
       throw error;
@@ -186,65 +162,4 @@ export class AudioProcessorProcessor {
     // from a previous attempt are deleted when STT/embedding returns nothing.
     await this.chunkRepo.replaceChunks(trackId, inserts);
   }
-}
-
-function htmlEscape(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-
-function formatSummariesPlain(s: TrackSummaries, tags: string[], track: AudioTrackEntity): string {
-  const date = track.createdAt.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const time = track.createdAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const tagsLine = tags.length > 0 ? `\n\n🏷 ${tags.map((t) => `#${t}`).join(' ')}` : '';
-  return [
-    `🎙 Recording ${date} at ${time}`,
-    `📋 Executive Summary\n${s.executive}`,
-    `✅ Action Items\n${s.actionItems}`,
-    `🔑 Key Decisions\n${s.keyDecisions}`,
-    `📝 Detailed Summary\n${s.detailed}${tagsLine}`,
-  ].join('\n\n─────────────────\n\n');
-}
-
-function formatSummaries(s: TrackSummaries, tags: string[], track: AudioTrackEntity): string {
-  const sep = '─────────────────';
-
-  const date = track.createdAt.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const time = track.createdAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const durationMin = Math.floor(track.duration / 60);
-  const durationSec = track.duration % 60;
-  const durationStr = durationMin > 0 ? `${durationMin}m ${durationSec}s` : `${durationSec}s`;
-
-  const e = htmlEscape;
-  const tagsLine = tags.length > 0 ? `\n\n🏷 ${tags.map((t) => `#${e(t)}`).join(' ')}` : '';
-  const parts = [
-    `🎙 <b>Recording ${e(date)} at ${e(time)}</b> (${e(durationStr)})`,
-    `📋 <b>Executive Summary</b>\n${e(s.executive)}`,
-    `✅ <b>Action Items</b>\n${e(s.actionItems)}`,
-    `🔑 <b>Key Decisions</b>\n${e(s.keyDecisions)}`,
-    `📝 <b>Detailed Summary</b>\n${e(s.detailed)}${tagsLine}`,
-  ];
-  return parts.join(`\n\n${sep}\n\n`);
-}
-
-// Tags that imply a scheduled call/meeting — clicking them shows archive records of that type.
-// AI is instructed to always use English for calendar-type tags.
-const CALENDAR_TAG_PATTERNS = [
-  /^call$/i, /meeting/i, /interview/i, /sync/i, /zoom/i, /webinar/i, /conference/i, /lesson/i,
-];
-
-function isCalendarTag(tag: string): boolean {
-  return CALENDAR_TAG_PATTERNS.some((re) => re.test(tag));
-}
-
-// Returns inline keyboard rows for calendar-type tags only.
-// Each button: click → show archive records of that type from CalendarCallbackService.
-// cal_events:<trackId(36)> = 47 bytes — within Telegram's 64-byte limit ✓
-function buildCalendarKeyboard(
-  tags: string[],
-  trackId: string,
-): Array<Array<{ text: string; callback_data: string }>> {
-  return tags
-    .filter(isCalendarTag)
-    .map((tag) => [{ text: `📅 #${tag}`, callback_data: `cal_events:${trackId}` }]);
 }

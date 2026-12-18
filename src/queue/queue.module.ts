@@ -7,6 +7,7 @@ import { AudioChunkEntity } from '../audio-chunk/audio-chunk.entity.js';
 import { UserEntity } from '../user/user.entity.js';
 import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
 import { AudioProcessorProcessor } from './audio-processor.processor.js';
+import { TrackCompletedHandlers } from './track-completed.handlers.js';
 import { BackfillTasksCron } from './backfill-tasks.cron.js';
 import { DailyBriefingCron } from './daily-briefing.cron.js';
 import { NotificationModule } from '../notification/notification.module.js';
@@ -34,6 +35,7 @@ import { S3AudioStorageAdapter } from '../audio-ingest/adapters/outbound/storage
   ],
   providers: [
     AudioProcessorProcessor,
+    TrackCompletedHandlers,
     BackfillTasksCron,
     DailyBriefingCron,
     AudioChunkRepository,
