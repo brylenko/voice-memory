@@ -4,10 +4,12 @@ import { EventEmitter } from 'node:events';
 export class FakeWsClient extends EventEmitter {
   readyState = 1; // WebSocket.OPEN
   readonly sent: Array<Record<string, unknown>> = [];
+  readonly binary: Buffer[] = [];
   closedWith: [number?, string?] | null = null;
 
-  send(data: string): void {
-    this.sent.push(JSON.parse(data));
+  send(data: string | Buffer): void {
+    if (Buffer.isBuffer(data)) this.binary.push(data);
+    else this.sent.push(JSON.parse(data));
   }
 
   close(code?: number, reason?: string): void {

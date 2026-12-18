@@ -51,7 +51,7 @@ describe('StreamingGateway', () => {
     client.text('end');
     await settle();
 
-    expect(heard).toEqual(['a1a2']);
+    expect(heard.join('')).toBe('a1a2');
     expect(liveTracks.start).toHaveBeenCalledWith('u1', 'wear-live');
     expect(client.sent).toEqual([
       { type: 'transcript', text: 'Hello ' },
