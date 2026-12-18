@@ -136,4 +136,15 @@ describe('TelegramWebhookController', () => {
     await controller.handleUpdate(cq('something') as never);
     expect(telegram.answerCallbackQuery).toHaveBeenCalledTimes(2);
   });
+
+  it('answers Telegram 200 when a button handler fails, so the update is not redelivered forever', async () => {
+    const { calendar, telegram, controller } = setup();
+    calendar.handle.mockRejectedValue(new Error('db down'));
+
+    await expect(controller.handleUpdate({
+      update_id: 4, callback_query: { id: 'q1', data: 'cal_events:t1', message: { message_id: 9, chat: { id: 100 } } },
+    } as never)).resolves.toEqual({ ok: true });
+
+    expect(telegram.answerCallbackQuery).toHaveBeenCalledWith('q1', '❌ Something went wrong, please try again.');
+  });
 });

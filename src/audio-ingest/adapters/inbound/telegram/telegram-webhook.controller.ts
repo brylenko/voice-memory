@@ -47,17 +47,17 @@ export class TelegramWebhookController {
       const chatId = cq.message?.chat.id ?? 0;
       const messageId = cq.message?.message_id ?? 0;
 
-      if (data.startsWith('tag_noop:')) {
-        await this.telegram.answerCallbackQuery(cq.id);
-        return { ok: true };
+      // A failure must still answer 200: otherwise Telegram redelivers the same update.
+      try {
+        if (data.startsWith('cal_')) {
+          await this.calendarCallback.handle(cq.id, data, chatId, messageId);
+        } else {
+          await this.telegram.answerCallbackQuery(cq.id); // tag_noop and unknown buttons
+        }
+      } catch (error) {
+        this.logger.error(`callback ${data} failed`, error as Error);
+        await this.telegram.answerCallbackQuery(cq.id, '❌ Something went wrong, please try again.').catch(() => undefined);
       }
-
-      if (data.startsWith('cal_')) {
-        await this.calendarCallback.handle(cq.id, data, chatId, messageId);
-        return { ok: true };
-      }
-
-      await this.telegram.answerCallbackQuery(cq.id);
       return { ok: true };
     }
 
