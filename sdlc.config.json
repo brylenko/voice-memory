@@ -1,0 +1,7 @@
+{
+  "tests": {
+    "specFor": [
+      "test/{dir}/{name}.spec{ext}"
+    ]
+  }
+}
