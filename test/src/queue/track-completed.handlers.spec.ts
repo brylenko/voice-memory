@@ -43,7 +43,7 @@ function makeHandlers(track: AudioTrackEntity) {
   const notifications = { sendPushNotification: jest.fn().mockResolvedValue(undefined) };
   // Decrypting is EncryptionService's job (tested there): here it just swaps in plain values.
   const encryption = {
-    decryptTrack: jest.fn((t: AudioTrackEntity) => ({ ...t, summaries: SUMMARIES, fullText: 'hello world' })),
+    decryptTrack: jest.fn((t: AudioTrackEntity) => ({ ...t, summaries: t.summaries ? SUMMARIES : null, fullText: 'hello world' })),
   };
   const handlers = new TrackCompletedHandlers(
     trackRepo as unknown as Repository<AudioTrackEntity>,
@@ -66,6 +66,16 @@ describe('TrackCompletedHandlers.consumeMinutes', () => {
 });
 
 describe('TrackCompletedHandlers.notifyTrackReady', () => {
+  it('sends nothing for a live track, which has no summary', async () => {
+    const { handlers, notifications, telegram } = makeHandlers(makeTrack({ summaries: null }));
+
+    await handlers.notifyTrackReady({ trackId: TRACK_ID });
+
+    expect(notifications.sendPushNotification).not.toHaveBeenCalled();
+    expect(telegram.sendMessage).not.toHaveBeenCalled();
+    expect(telegram.sendMessageWithKeyboard).not.toHaveBeenCalled();
+  });
+
   it('pushes to the app when the track did not come from Telegram', async () => {
     const { handlers, notifications, telegram } = makeHandlers(makeTrack());
 

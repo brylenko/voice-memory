@@ -43,6 +43,8 @@ export class TrackCompletedHandlers {
   @OnOutboxMessage(TRACK_COMPLETED_TOPIC, { consumer: 'notify.track-ready' })
   async notifyTrackReady({ trackId }: TrackCompletedPayload): Promise<void> {
     const track = this.encryption.decryptTrack(await this.trackRepo.findOneByOrFail({ id: trackId }));
+    // Live (watch) tracks have no summary to deliver: the user saw the transcript as it was made.
+    if (!track.summaries) return;
     const summaries = track.summaries as TrackSummaries;
     const { tags } = track;
 
