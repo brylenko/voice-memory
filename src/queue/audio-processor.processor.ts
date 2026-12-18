@@ -1,8 +1,8 @@
-import { InjectQueue, OnQueueFailed, Process, Processor } from '@nestjs/bull';
+import { OnQueueFailed, Process, Processor } from '@nestjs/bull';
 import { Inject, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { type EntityManager, Repository } from 'typeorm';
-import type { Job, Queue } from 'bull';
+import type { Job } from 'bull';
 import { Outbox } from '@nestjs/outbox';
 import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
 import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
@@ -12,7 +12,6 @@ import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../ai/ports/transcri
 import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
 import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
 import type { AudioProcessingJob } from './audio-processing-job.interface.js';
-import { UserEntity } from '../user/user.entity.js';
 import { EncryptionService } from '../common/services/encryption.service.js';
 import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
 
@@ -23,10 +22,7 @@ export class AudioProcessorProcessor {
   constructor(
     @InjectRepository(AudioTrackEntity)
     private readonly trackRepo: Repository<AudioTrackEntity>,
-    @InjectRepository(UserEntity)
-    private readonly userRepo: Repository<UserEntity>,
     private readonly chunkRepo: AudioChunkRepository,
-    @InjectQueue('audio-processing') private readonly queue: Queue,
     @Inject(AUDIO_RETRIEVAL_PORT) private readonly retrieval: AudioRetrievalPort,
     @Inject(TRANSCRIPTION_PORT) private readonly transcription: TranscriptionPort,
     @Inject(EMBEDDING_PORT) private readonly embedding: EmbeddingPort,

@@ -1,9 +1,8 @@
-import type { Job, Queue } from 'bull';
+import type { Job } from 'bull';
 import type { EntityManager, Repository } from 'typeorm';
 import type { Outbox } from '@nestjs/outbox';
 import { AudioProcessorProcessor } from './audio-processor.processor.js';
 import type { AudioTrackEntity } from '../audio-track/audio-track.entity.js';
-import type { UserEntity } from '../user/user.entity.js';
 import type { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
 import type { AudioRetrievalPort } from './ports/audio-retrieval.port.js';
 import type { TranscriptionPort } from '../ai/ports/transcription.port.js';
@@ -30,9 +29,7 @@ function makeProcessor(opts: { completedNow: boolean }) {
 
   const processor = new AudioProcessorProcessor(
     trackRepo as unknown as Repository<AudioTrackEntity>,
-    {} as Repository<UserEntity>,
     { replaceChunks: jest.fn().mockResolvedValue(undefined) } as unknown as AudioChunkRepository,
-    {} as Queue,
     { getBuffer: jest.fn().mockResolvedValue(Buffer.from('audio')) } as unknown as AudioRetrievalPort,
     { transcribe: jest.fn().mockResolvedValue('hello world') } as unknown as TranscriptionPort,
     { embed: jest.fn().mockResolvedValue([[0.1]]) } as unknown as EmbeddingPort,
