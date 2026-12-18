@@ -68,7 +68,7 @@ export async function runDeadLetterCommand(
     },
   ],
 })
-class DeadLettersCliModule {}
+export class DeadLettersCliModule {}
 
 async function main(): Promise<void> {
   await dataSource.initialize();
