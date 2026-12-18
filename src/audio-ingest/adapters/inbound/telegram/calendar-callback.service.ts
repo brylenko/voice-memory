@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserEntity } from '../../../../user/user.entity.js';
 import { AudioTrackEntity } from '../../../../audio-track/audio-track.entity.js';
+import { CALENDAR_TAG_PATTERNS, isCalendarTag } from '../../../../audio-track/calendar-tags.js';
 import { GoogleCalendarService, CalendarEvent } from '../../../../google/google-calendar.service.js';
 import { OAuthStateStore } from '../../../../google/oauth-state.store.js';
 import { TelegramApiClient } from './telegram-api.client.js';
@@ -16,12 +17,6 @@ import { TelegramApiClient } from './telegram-api.client.js';
 
 const MAX_EVENTS = 8;
 const MAX_DB_TRACKS = 8;
-
-// Calendar-type tags used to query past recordings from the DB.
-// AI is instructed to always use English for calendar-type tags.
-const CALENDAR_TAG_PATTERNS = [
-  /^call$/i, /meeting/i, /interview/i, /sync/i, /zoom/i, /webinar/i, /conference/i, /lesson/i,
-];
 
 @Injectable()
 export class CalendarCallbackService {
@@ -303,7 +298,7 @@ function formatDbTrackLabel(track: AudioTrackEntity, now: Date): string {
   const time = refDate.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
   // Prefer a calendar-type tag as the title, fall back to start of executive summary
-  const tag = track.tags.find((t) => CALENDAR_TAG_PATTERNS.some((re) => re.test(t)));
+  const tag = track.tags.find(isCalendarTag);
   const title = tag ?? track.summaries?.executive?.slice(0, 30) ?? '(untitled)';
   const trimmed = title.length > 30 ? title.slice(0, 28) + '…' : title;
 

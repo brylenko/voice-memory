@@ -7,6 +7,7 @@ import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/
 import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
 import { NotificationService } from '../notification/notification.service.js';
 import { EncryptionService } from '../common/services/encryption.service.js';
+import { isCalendarTag } from '../audio-track/calendar-tags.js';
 import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
 
 /**
@@ -111,16 +112,6 @@ function formatSummaries(s: TrackSummaries, tags: string[], track: AudioTrackEnt
     `📝 <b>Detailed Summary</b>\n${e(s.detailed)}${tagsLine}`,
   ];
   return parts.join(`\n\n${sep}\n\n`);
-}
-
-// Tags that imply a scheduled call/meeting — clicking them shows archive records of that type.
-// AI is instructed to always use English for calendar-type tags.
-const CALENDAR_TAG_PATTERNS = [
-  /^call$/i, /meeting/i, /interview/i, /sync/i, /zoom/i, /webinar/i, /conference/i, /lesson/i,
-];
-
-function isCalendarTag(tag: string): boolean {
-  return CALENDAR_TAG_PATTERNS.some((re) => re.test(tag));
 }
 
 // Returns inline keyboard rows for calendar-type tags only.
