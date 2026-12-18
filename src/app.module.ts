@@ -3,9 +3,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
-import { OutboxModule, OutboxStorage } from '@nestjs/outbox';
-import { PostgresOutboxStore, fromTypeOrm } from '@nestjs/outbox/postgres';
-import { DataSource } from 'typeorm';
+import { OutboxModule } from '@nestjs/outbox';
 import { createTraceMiddleware } from 'loopwarden/nestjs';
 import configuration from './config/configuration.ts';
 import { AudioTrackEntity } from './audio-track/audio-track.entity.ts';
@@ -22,6 +20,7 @@ import { StreamingModule } from './streaming/streaming.module.ts';
 import { HealthModule } from './health/health.module.ts';
 import { AssistantModule } from './assistant/assistant.module.ts';
 import { MemoryModule } from './memory/memory.module.ts';
+import { outboxStoreProvider } from './queue/outbox-store.provider.ts';
 
 @Module({
   controllers: [],
@@ -69,16 +68,7 @@ import { MemoryModule } from './memory/memory.module.ts';
     AssistantModule,
     MemoryModule,
   ],
-  providers: [
-    {
-      // Outbox messages and consumer inbox live in the "nest_outbox" schema, created by
-      // the OutboxSchema migration (migrate: false — schema changes go through migrations).
-      provide: PostgresOutboxStore,
-      inject: [DataSource, OutboxStorage],
-      useFactory: (dataSource: DataSource, storage: OutboxStorage) =>
-        new PostgresOutboxStore({ executor: fromTypeOrm(dataSource), migrate: false }, storage),
-    },
-  ],
+  providers: [outboxStoreProvider],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

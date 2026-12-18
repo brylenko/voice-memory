@@ -8,10 +8,10 @@ import 'reflect-metadata';
 import { pathToFileURL } from 'node:url';
 import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { OutboxDeadLetters, OutboxModule, OutboxStorage } from '@nestjs/outbox';
-import { PostgresOutboxStore, fromTypeOrm } from '@nestjs/outbox/postgres';
+import { OutboxDeadLetters, OutboxModule } from '@nestjs/outbox';
 import { DataSource } from 'typeorm';
 import { dataSource } from '../data-source.ts';
+import { outboxStoreProvider } from '../queue/outbox-store.provider.ts';
 
 const USAGE =
   'Usage: outbox-dead-letters.js list [--topic <topic>] | requeue <id...> | requeue --all | purge <id...>';
@@ -53,12 +53,7 @@ export async function runDeadLetterCommand(
   imports: [OutboxModule.forRoot({ relay: { enabled: false } })],
   providers: [
     { provide: DataSource, useValue: dataSource },
-    {
-      provide: PostgresOutboxStore,
-      inject: [DataSource, OutboxStorage],
-      useFactory: (ds: DataSource, storage: OutboxStorage) =>
-        new PostgresOutboxStore({ executor: fromTypeOrm(ds), migrate: false }, storage),
-    },
+    outboxStoreProvider,
   ],
 })
 export class DeadLettersCliModule {}
