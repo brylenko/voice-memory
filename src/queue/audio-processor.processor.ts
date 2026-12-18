@@ -14,7 +14,7 @@ import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../
 import type { AudioProcessingJob } from './audio-processing-job.interface.js';
 import { UserEntity } from '../user/user.entity.js';
 import { EncryptionService } from '../common/services/encryption.service.js';
-import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.handlers.js';
+import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
 
 @Processor('audio-processing')
 export class AudioProcessorProcessor {
@@ -81,12 +81,12 @@ export class AudioProcessorProcessor {
       const { summaries, tags, eventDate } = result;
       this.logger.log(`[${trackId}] C+D: done in ${Date.now() - t2}ms — tags: ${tags.join(', ')} | eventDate: ${eventDate?.toISOString() ?? 'null'}`);
 
-      // --- Step F: save results + atomically increment quota ---
-      // Both the status transition and the freeTracksUsed increment happen inside
-      // one transaction so a crash between them can't leave the counter un-incremented.
+      // --- Step F: save results, increment quota, queue track.completed ---
+      // The status transition, the freeTracksUsed increment and the outbox message
+      // commit together, so a crash can't leave one without the others.
       // The WHERE status != COMPLETED guard makes the whole block idempotent:
-      //   - first completion  → UPDATE matches, quota incremented, both committed
-      //   - retry/concurrent  → UPDATE matches 0 rows, quota skipped, both no-op
+      //   - first completion  → UPDATE matches, all three committed
+      //   - retry/concurrent  → UPDATE matches 0 rows, all three skipped
       const encryptedFullText = this.encryption.encrypt(fullText);
       const encryptedSummaries = this.encryption.encryptJson(summaries);
 
@@ -120,12 +120,11 @@ export class AudioProcessorProcessor {
 
       this.logger.log(`[${trackId}] F: saved summaries + tags + full-text index, status=COMPLETED (firstCompletion=${isFirstCompletion})`);
 
-      if (!isFirstCompletion) {
-        this.logger.warn(`[${trackId}] F: skipping post-completion steps — track was already COMPLETED`);
-        return;
+      if (isFirstCompletion) {
+        this.outbox.notify(); // deliver now instead of at the relay's next poll
+      } else {
+        this.logger.warn(`[${trackId}] F: track was already COMPLETED — nothing written`);
       }
-
-      this.outbox.notify();
     } catch (error) {
       this.logger.error(`[${trackId}] failed on attempt ${job.attemptsMade + 1}: ${(error as Error).message}`);
       throw error;

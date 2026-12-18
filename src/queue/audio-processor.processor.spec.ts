@@ -11,7 +11,7 @@ import type { EmbeddingPort } from '../ai/ports/embedding.port.js';
 import type { SummarizationPort } from '../ai/ports/summarization.port.js';
 import type { EncryptionService } from '../common/services/encryption.service.js';
 import type { AudioProcessingJob } from './audio-processing-job.interface.js';
-import { TRACK_COMPLETED_TOPIC } from './track-completed.handlers.js';
+import { TRACK_COMPLETED_TOPIC } from './track-completed.event.js';
 
 const TRACK_ID = 'track-1';
 

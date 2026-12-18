@@ -31,7 +31,10 @@ function makeTrack(overrides: Partial<AudioTrackEntity> = {}): AudioTrackEntity 
 }
 
 function makeHandlers(track: AudioTrackEntity) {
-  const trackRepo = { findOneByOrFail: jest.fn().mockResolvedValue(track) };
+  const trackRepo = {
+    findOneByOrFail: jest.fn().mockResolvedValue(track),
+    findOneOrFail: jest.fn().mockResolvedValue(track),
+  };
   const balance = { consumeMinutes: jest.fn().mockResolvedValue(undefined) };
   const telegram = {
     sendMessage: jest.fn().mockResolvedValue(undefined),
@@ -62,11 +65,11 @@ describe('TrackCompletedHandlers.consumeMinutes', () => {
   });
 });
 
-describe('TrackCompletedHandlers.notify', () => {
+describe('TrackCompletedHandlers.notifyTrackReady', () => {
   it('pushes to the app when the track did not come from Telegram', async () => {
     const { handlers, notifications, telegram } = makeHandlers(makeTrack());
 
-    await handlers.notify({ trackId: TRACK_ID });
+    await handlers.notifyTrackReady({ trackId: TRACK_ID });
 
     expect(notifications.sendPushNotification).toHaveBeenCalledWith('user-1', TRACK_ID, 'Your meeting summary is ready');
     expect(telegram.sendMessage).not.toHaveBeenCalled();
@@ -75,7 +78,7 @@ describe('TrackCompletedHandlers.notify', () => {
   it('sends the summary with calendar buttons, then the transcript, to the Telegram chat', async () => {
     const { handlers, telegram, notifications } = makeHandlers(makeTrack({ telegramChatId: 'chat-1' }));
 
-    await handlers.notify({ trackId: TRACK_ID });
+    await handlers.notifyTrackReady({ trackId: TRACK_ID });
 
     expect(telegram.sendMessageWithKeyboard).toHaveBeenCalledWith(
       'chat-1',
@@ -90,7 +93,7 @@ describe('TrackCompletedHandlers.notify', () => {
   it('replies to the original message when there are no calendar tags', async () => {
     const { handlers, telegram } = makeHandlers(makeTrack({ telegramChatId: 'chat-1', telegramMessageId: 42, tags: ['idea'] }));
 
-    await handlers.notify({ trackId: TRACK_ID });
+    await handlers.notifyTrackReady({ trackId: TRACK_ID });
 
     expect(telegram.sendMessage).toHaveBeenNthCalledWith(1, 'chat-1', expect.stringContaining('#idea'), 'HTML', 42);
   });
@@ -99,7 +102,7 @@ describe('TrackCompletedHandlers.notify', () => {
     const { handlers, telegram } = makeHandlers(makeTrack({ telegramChatId: 'chat-1' }));
     telegram.sendMessageWithKeyboard.mockRejectedValueOnce(new Error("can't parse entities"));
 
-    await handlers.notify({ trackId: TRACK_ID });
+    await handlers.notifyTrackReady({ trackId: TRACK_ID });
 
     expect(telegram.sendMessage).toHaveBeenNthCalledWith(1, 'chat-1', expect.stringContaining('📋 Executive Summary\nexec'));
   });
@@ -109,13 +112,13 @@ describe('TrackCompletedHandlers.notify', () => {
     telegram.sendMessageWithKeyboard.mockRejectedValueOnce(new Error('HTML rejected'));
     telegram.sendMessage.mockRejectedValueOnce(new Error('Telegram down'));
 
-    await expect(handlers.notify({ trackId: TRACK_ID })).rejects.toThrow('Telegram down');
+    await expect(handlers.notifyTrackReady({ trackId: TRACK_ID })).rejects.toThrow('Telegram down');
   });
 
   it('does not fail when only the transcript message is lost', async () => {
     const { handlers, telegram } = makeHandlers(makeTrack({ telegramChatId: 'chat-1' }));
     telegram.sendMessage.mockRejectedValueOnce(new Error('message is too long'));
 
-    await expect(handlers.notify({ trackId: TRACK_ID })).resolves.toBeUndefined();
+    await expect(handlers.notifyTrackReady({ trackId: TRACK_ID })).resolves.toBeUndefined();
   });
 });

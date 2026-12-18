@@ -7,19 +7,11 @@ import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/
 import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
 import { NotificationService } from '../notification/notification.service.js';
 import { EncryptionService } from '../common/services/encryption.service.js';
+import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
 
 /**
- * Written by AudioProcessorProcessor in the transaction that marks the track
- * COMPLETED, so these side effects can't be lost to a crash after the commit.
- * Only the id travels: the track's text stays encrypted in audio_tracks.
- */
-export const TRACK_COMPLETED_TOPIC = 'track.completed';
-export interface TrackCompletedPayload {
-  trackId: string;
-}
-
-/**
- * Each handler is its own outbox consumer, retried on its own: a Telegram
+ * Side effects of a completed track, run after its COMPLETED commit so a crash
+ * can't lose them. Each handler is its own outbox consumer, retried on its own: a Telegram
  * outage doesn't charge the minutes twice. Delivery is at-least-once — a crash
  * between the effect and the inbox record repeats the effect.
  */
@@ -38,14 +30,17 @@ export class TrackCompletedHandlers {
 
   @OnOutboxMessage(TRACK_COMPLETED_TOPIC, { consumer: 'billing.consume-minutes' })
   async consumeMinutes({ trackId }: TrackCompletedPayload): Promise<void> {
-    const track = await this.trackRepo.findOneByOrFail({ id: trackId });
+    const track = await this.trackRepo.findOneOrFail({
+      where: { id: trackId },
+      select: { userId: true, duration: true },
+    });
     const consumedMinutes = Math.ceil(track.duration / 60);
     await this.balance.consumeMinutes(track.userId, consumedMinutes);
     this.logger.log(`[${trackId}] consumed ${consumedMinutes} min for user ${track.userId}`);
   }
 
   @OnOutboxMessage(TRACK_COMPLETED_TOPIC, { consumer: 'notify.track-ready' })
-  async notify({ trackId }: TrackCompletedPayload): Promise<void> {
+  async notifyTrackReady({ trackId }: TrackCompletedPayload): Promise<void> {
     const track = this.encryption.decryptTrack(await this.trackRepo.findOneByOrFail({ id: trackId }));
     const summaries = track.summaries as TrackSummaries;
     const { tags } = track;
