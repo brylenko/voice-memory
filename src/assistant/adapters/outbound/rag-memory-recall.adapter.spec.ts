@@ -1,4 +1,4 @@
-import { RagMemoryRecallAdapter } from './rag-memory-recall.adapter.js';
+import { RagMemoryRecallAdapter } from './rag-memory-recall.adapter.ts';
 
 function setup() {
   const rag = {

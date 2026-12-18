@@ -1,7 +1,7 @@
 import { Inject, Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
-import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ai/ports/chat-completion.port.js';
-import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
-import { AudioChunkRepository, SimilaritySearchResult } from '../audio-chunk/audio-chunk.repository.js';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ai/ports/chat-completion.port.ts';
+import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.ts';
+import { AudioChunkRepository, SimilaritySearchResult } from '../audio-chunk/audio-chunk.repository.ts';
 
 export interface DateWindow {
   startDate: string; // YYYY-MM-DD

@@ -1,16 +1,16 @@
 import type { Job } from 'bull';
 import type { EntityManager, Repository } from 'typeorm';
 import type { Outbox } from '@nestjs/outbox';
-import { AudioProcessorProcessor } from './audio-processor.processor.js';
-import type { AudioTrackEntity } from '../audio-track/audio-track.entity.js';
-import type { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
-import type { AudioRetrievalPort } from './ports/audio-retrieval.port.js';
-import type { TranscriptionPort } from '../ai/ports/transcription.port.js';
-import type { EmbeddingPort } from '../ai/ports/embedding.port.js';
-import type { SummarizationPort } from '../ai/ports/summarization.port.js';
-import type { EncryptionService } from '../common/services/encryption.service.js';
-import type { AudioProcessingJob } from './audio-processing-job.interface.js';
-import { TRACK_COMPLETED_TOPIC } from './track-completed.event.js';
+import { AudioProcessorProcessor } from './audio-processor.processor.ts';
+import type { AudioTrackEntity } from '../audio-track/audio-track.entity.ts';
+import type { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.ts';
+import type { AudioRetrievalPort } from './ports/audio-retrieval.port.ts';
+import type { TranscriptionPort } from '../ai/ports/transcription.port.ts';
+import type { EmbeddingPort } from '../ai/ports/embedding.port.ts';
+import type { SummarizationPort } from '../ai/ports/summarization.port.ts';
+import type { EncryptionService } from '../common/services/encryption.service.ts';
+import type { AudioProcessingJob } from './audio-processing-job.interface.ts';
+import { TRACK_COMPLETED_TOPIC } from './track-completed.event.ts';
 
 const TRACK_ID = 'track-1';
 

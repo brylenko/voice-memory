@@ -1,4 +1,4 @@
-import { EncryptionService } from './encryption.service.js';
+import { EncryptionService } from './encryption.service.ts';
 import { ConfigService } from '@nestjs/config';
 
 const VALID_KEY = 'a'.repeat(64); // 64 hex chars = 32 bytes

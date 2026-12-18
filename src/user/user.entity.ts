@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { AudioTrackEntity } from '../audio-track/audio-track.entity.js';
+import { AudioTrackEntity } from '../audio-track/audio-track.entity.ts';
 
 @Entity({ name: 'users' })
 export class UserEntity {

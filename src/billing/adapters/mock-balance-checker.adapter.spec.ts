@@ -1,4 +1,4 @@
-import { MockBalanceCheckerAdapter } from './mock-balance-checker.adapter.js';
+import { MockBalanceCheckerAdapter } from './mock-balance-checker.adapter.ts';
 
 describe('MockBalanceCheckerAdapter', () => {
   it('always reports 999 minutes', async () => {

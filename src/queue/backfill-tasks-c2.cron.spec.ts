@@ -9,8 +9,8 @@
  *   - exists  → leave unchanged
  *   - storage throws → log and skip (do not mark FAILED)
  */
-import { BackfillTasksCron } from './backfill-tasks.cron.js';
-import { AudioTrackStatus } from '../audio-track/audio-track.entity.js';
+import { BackfillTasksCron } from './backfill-tasks.cron.ts';
+import { AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
 import { ConfigService } from '@nestjs/config';
 
 const THRESHOLD_MINUTES = 30;

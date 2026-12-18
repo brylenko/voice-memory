@@ -1,5 +1,5 @@
-import { RecordingType } from '../ports/intent-classifier.port.js';
-import { OpenAiIntentClassifierAdapter } from './openai-intent-classifier.adapter.js';
+import { RecordingType } from '../ports/intent-classifier.port.ts';
+import { OpenAiIntentClassifierAdapter } from './openai-intent-classifier.adapter.ts';
 
 const classify = (reply: string) =>
   new OpenAiIntentClassifierAdapter({ complete: jest.fn().mockResolvedValue(reply) } as never).classify('some speech');

@@ -1,7 +1,7 @@
 // Imported, not the global from jest.setup.js: @types/jest lacks unstable_mockModule.
 import { jest } from '@jest/globals';
 
-jest.unstable_mockModule('../data-source.js', () => ({
+jest.unstable_mockModule('../data-source.ts', () => ({
   dataSource: { initialize: jest.fn<() => Promise<void>>().mockRejectedValue(new Error('ECONNREFUSED')) },
 }));
 
@@ -10,7 +10,7 @@ describe('run-migrations script, database down', () => {
     const exit = jest.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
 
-    await import('./run-migrations.js');
+    await import('./run-migrations.ts');
     await new Promise((r) => setImmediate(r));
 
     expect(exit).toHaveBeenCalledWith(1);

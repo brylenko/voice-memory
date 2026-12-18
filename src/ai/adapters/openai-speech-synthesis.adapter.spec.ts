@@ -1,5 +1,5 @@
-import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.js';
-import { OpenAiSpeechSynthesisAdapter } from './openai-speech-synthesis.adapter.js';
+import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.ts';
+import { OpenAiSpeechSynthesisAdapter } from './openai-speech-synthesis.adapter.ts';
 
 async function* bytes(...parts: number[][]) { for (const p of parts) yield new Uint8Array(p); }
 async function collect(it: AsyncIterable<Buffer>) { const out: Buffer[] = []; for await (const b of it) out.push(b); return out; }

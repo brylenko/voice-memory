@@ -1,5 +1,5 @@
-import { buildAssistantMessages } from './assistant-prompt.js';
-import { parseTopic, topicTranscriptionHint } from './assistant-topic.js';
+import { buildAssistantMessages } from './assistant-prompt.ts';
+import { parseTopic, topicTranscriptionHint } from './assistant-topic.ts';
 
 const u = (text: string) => ({ id: '1', text, at: new Date('2026-11-06T10:00:00Z') });
 

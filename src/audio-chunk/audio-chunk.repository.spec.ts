@@ -1,6 +1,6 @@
-import { AudioChunkRepository, InsertChunkInput } from './audio-chunk.repository.js';
+import { AudioChunkRepository, InsertChunkInput } from './audio-chunk.repository.ts';
 import { DataSource } from 'typeorm';
-import { DayOfWeek } from './audio-chunk.entity.js';
+import { DayOfWeek } from './audio-chunk.entity.ts';
 
 function makeChunk(trackId: string, text: string): InsertChunkInput {
   return {

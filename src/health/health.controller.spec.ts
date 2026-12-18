@@ -3,8 +3,8 @@ import { Test } from '@nestjs/testing';
 import { getQueueToken } from '@nestjs/bull';
 import { getDataSourceToken } from '@nestjs/typeorm';
 import { TerminusModule } from '@nestjs/terminus';
-import { HealthController } from './health.controller.js';
-import { EventLoopMonitorService } from './event-loop-monitor.service.js';
+import { HealthController } from './health.controller.ts';
+import { EventLoopMonitorService } from './event-loop-monitor.service.ts';
 
 type Dep = 'up' | 'hangs' | Error;
 

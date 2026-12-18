@@ -1,6 +1,6 @@
 // Imported, not the global from jest.setup.js: @types/jest lacks unstable_mockModule.
 import { jest } from '@jest/globals';
-import { AudioTrackStatus } from '../audio-track/audio-track.entity.js';
+import { AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
 
 const failed = [{ id: 't1', userId: 'u1', fileUrl: 'audio/u1/a.ogg' }];
 const repo = {
@@ -17,7 +17,7 @@ const queue = {
   close: jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
 };
 const Queue = jest.fn(() => queue);
-jest.unstable_mockModule('../data-source.js', () => ({ dataSource }));
+jest.unstable_mockModule('../data-source.ts', () => ({ dataSource }));
 jest.unstable_mockModule('bull', () => ({ default: Queue }));
 
 describe('retry-failed-tracks script', () => {
@@ -25,7 +25,7 @@ describe('retry-failed-tracks script', () => {
     process.argv.push('--userId=u1');
     jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
-    await import('./retry-failed-tracks.js');
+    await import('./retry-failed-tracks.ts');
     await new Promise((r) => setImmediate(r));
     process.argv.pop();
 

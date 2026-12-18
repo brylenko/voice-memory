@@ -1,4 +1,4 @@
-import { MusicMetadataAdapter } from './music-metadata.adapter.js';
+import { MusicMetadataAdapter } from './music-metadata.adapter.ts';
 
 /** A silent PCM WAV of `seconds` length: 8 kHz, mono, 8-bit. */
 function wav(seconds: number): Buffer {

@@ -1,10 +1,10 @@
-import type { ChatMessage } from '../../ai/ports/chat-completion.port.js';
-import type { ChatStreamPort } from '../../ai/ports/chat-stream.port.js';
-import { AssistantEvent, LiveAssistantSession } from './live-assistant.session.js';
-import type { MemoryContextPort } from './ports/memory-context.port.js';
-import { AiUnavailableError } from '../../ai/ai-availability.js';
-import type { MemoryRecallPort } from './ports/memory-recall.port.js';
-import { buildAssistantMessages, currentRequestStart } from './assistant-prompt.js';
+import type { ChatMessage } from '../../ai/ports/chat-completion.port.ts';
+import type { ChatStreamPort } from '../../ai/ports/chat-stream.port.ts';
+import { AssistantEvent, LiveAssistantSession } from './live-assistant.session.ts';
+import type { MemoryContextPort } from './ports/memory-context.port.ts';
+import { AiUnavailableError } from '../../ai/ai-availability.ts';
+import type { MemoryRecallPort } from './ports/memory-recall.port.ts';
+import { buildAssistantMessages, currentRequestStart } from './assistant-prompt.ts';
 
 async function* stream(parts: string[], delayMs = 0): AsyncIterable<string> {
   for (const p of parts) {

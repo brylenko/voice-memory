@@ -1,5 +1,5 @@
-import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.js';
-import { OpenAiWebSearchChatStreamAdapter } from './openai-web-search-chat-stream.adapter.js';
+import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.ts';
+import { OpenAiWebSearchChatStreamAdapter } from './openai-web-search-chat-stream.adapter.ts';
 
 async function* events(list: unknown[]) { yield* list; }
 async function collect(it: AsyncIterable<string>) { let s = ''; for await (const t of it) s += t; return s; }

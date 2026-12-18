@@ -1,5 +1,5 @@
 import { InternalServerErrorException } from '@nestjs/common';
-import { RagService } from './rag.service.js';
+import { RagService } from './rag.service.ts';
 
 const chunk = { trackId: 't1', text: 'Bob agreed', distance: 0.2, createdAt: new Date('2026-12-10T09:30:00Z') };
 

@@ -1,4 +1,4 @@
-import type { MemoryFact } from './memory-context.port.js';
+import type { MemoryFact } from './memory-context.port.ts';
 
 export interface MemoryRecall {
   facts: MemoryFact[];

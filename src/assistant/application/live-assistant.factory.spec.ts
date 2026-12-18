@@ -1,5 +1,5 @@
-import { LiveAssistantFactory } from './live-assistant.factory.js';
-import { LiveAssistantSession } from './live-assistant.session.js';
+import { LiveAssistantFactory } from './live-assistant.factory.ts';
+import { LiveAssistantSession } from './live-assistant.session.ts';
 
 function depsOf(config: Record<string, unknown>) {
   const chat = { stream: jest.fn() };

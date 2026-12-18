@@ -4,7 +4,7 @@ import { InjectDataSource } from '@nestjs/typeorm';
 import { HealthCheck, HealthCheckService, HealthIndicatorService } from '@nestjs/terminus';
 import type { DataSource } from 'typeorm';
 import { type Queue } from 'bull';
-import { EventLoopMonitorService } from './event-loop-monitor.service.js';
+import { EventLoopMonitorService } from './event-loop-monitor.service.ts';
 
 @Controller('health')
 export class HealthController {

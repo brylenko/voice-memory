@@ -1,4 +1,4 @@
-import { GoogleOAuthController } from './google-oauth.controller.js';
+import { GoogleOAuthController } from './google-oauth.controller.ts';
 
 function setup(opts: { userId?: string | null; exchange?: jest.Mock } = {}) {
   const calendar = {

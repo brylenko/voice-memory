@@ -1,5 +1,5 @@
-import { SummaryTemplate } from '../ports/summarization.port.js';
-import { OpenAiSummarizationAdapter } from './openai-summarization.adapter.js';
+import { SummaryTemplate } from '../ports/summarization.port.ts';
+import { OpenAiSummarizationAdapter } from './openai-summarization.adapter.ts';
 
 function summarize(reply: string, text = 'transcript') {
   const complete = jest.fn().mockResolvedValue(reply);

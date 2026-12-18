@@ -1,5 +1,5 @@
-import { AudioTrackStatus } from '../audio-track/audio-track.entity.js';
-import { DayDigestService } from './day-digest.service.js';
+import { AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
+import { DayDigestService } from './day-digest.service.ts';
 
 const at = (iso: string) => new Date(iso);
 

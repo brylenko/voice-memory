@@ -1,4 +1,4 @@
-import { RagMemoryContextAdapter } from './rag-memory-context.adapter.js';
+import { RagMemoryContextAdapter } from './rag-memory-context.adapter.ts';
 
 describe('RagMemoryContextAdapter', () => {
   beforeEach(() => jest.useFakeTimers().setSystemTime(new Date('2026-12-18T10:00:00Z')));

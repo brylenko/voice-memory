@@ -13,6 +13,9 @@
     "skipLibCheck": true,
     "strict": true,
     "isolatedModules": true,
+    // Sources import "./x.ts"; tsc rewrites it to "./x.js" in dist, which is what Node ESM loads.
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "strictPropertyInitialization": false,
     "noImplicitAny": false,
     "resolveJsonModule": true,

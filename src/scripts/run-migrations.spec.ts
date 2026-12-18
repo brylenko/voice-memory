@@ -6,7 +6,7 @@ const dataSource = {
   runMigrations: jest.fn<() => Promise<Array<{ name: string }>>>(),
   destroy: jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
 };
-jest.unstable_mockModule('../data-source.js', () => ({ dataSource }));
+jest.unstable_mockModule('../data-source.ts', () => ({ dataSource }));
 
 const flush = () => new Promise((r) => setImmediate(r));
 
@@ -15,7 +15,7 @@ describe('run-migrations script', () => {
     dataSource.runMigrations.mockResolvedValue([{ name: 'OutboxSchema1700000000013' }]);
     const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
-    await import('./run-migrations.js');
+    await import('./run-migrations.ts');
     await flush();
 
     expect(dataSource.initialize).toHaveBeenCalled();

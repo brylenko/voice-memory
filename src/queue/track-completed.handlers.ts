@@ -2,13 +2,13 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { OnOutboxMessage } from '@nestjs/outbox';
 import type { Repository } from 'typeorm';
-import { AudioTrackEntity, type TrackSummaries } from '../audio-track/audio-track.entity.js';
-import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/balance-checker.port.js';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
-import { NotificationService } from '../notification/notification.service.js';
-import { EncryptionService } from '../common/services/encryption.service.js';
-import { isCalendarTag } from '../audio-track/calendar-tags.js';
-import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
+import { AudioTrackEntity, type TrackSummaries } from '../audio-track/audio-track.entity.ts';
+import { BALANCE_CHECKER_PORT, type BalanceCheckerPort } from '../billing/ports/balance-checker.port.ts';
+import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.ts';
+import { NotificationService } from '../notification/notification.service.ts';
+import { EncryptionService } from '../common/services/encryption.service.ts';
+import { isCalendarTag } from '../audio-track/calendar-tags.ts';
+import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.ts';
 
 /**
  * Side effects of a completed track, run after its COMPLETED commit so a crash

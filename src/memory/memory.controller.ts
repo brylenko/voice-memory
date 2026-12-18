@@ -1,11 +1,11 @@
 import { Controller, Get, Query, Req, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
-import { DeviceAuthGuard } from '../audio-ingest/adapters/inbound/http/device-auth.guard.js';
-import { DeviceUserResolver } from '../user/device-user.resolver.js';
-import { DayDigestService } from './day-digest.service.js';
-import { DayQueryDto } from './dto/day-query.dto.js';
-import { AiAvailabilityService } from '../ai/ai-availability.js';
-import { OpenAiQuotaProbe } from '../ai/adapters/openai-quota-probe.js';
+import { DeviceAuthGuard } from '../audio-ingest/adapters/inbound/http/device-auth.guard.ts';
+import { DeviceUserResolver } from '../user/device-user.resolver.ts';
+import { DayDigestService } from './day-digest.service.ts';
+import { DayQueryDto } from './dto/day-query.dto.ts';
+import { AiAvailabilityService } from '../ai/ai-availability.ts';
+import { OpenAiQuotaProbe } from '../ai/adapters/openai-quota-probe.ts';
 
 @Controller('api/memory')
 export class MemoryController {

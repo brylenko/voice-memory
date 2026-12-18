@@ -1,4 +1,4 @@
-import { detectMemoryIntent } from './memory-intent.js';
+import { detectMemoryIntent } from './memory-intent.ts';
 
 describe('detectMemoryIntent', () => {
   it.each([

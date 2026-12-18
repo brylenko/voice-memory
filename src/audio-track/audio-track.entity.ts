@@ -8,7 +8,7 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
-import { UserEntity } from '../user/user.entity.js';
+import { UserEntity } from '../user/user.entity.ts';
 
 export interface ActionTask {
   id: string;

@@ -1,11 +1,11 @@
-import { IngestAudioService } from './ingest-audio.service.js';
-import { InsufficientBalanceError } from './errors.js';
-import type { AudioMetadataPort } from './ports/outbound/audio-metadata.port.js';
-import type { BalanceCheckerPort } from '../../billing/ports/balance-checker.port.js';
-import type { AudioStoragePort } from './ports/outbound/audio-storage.port.js';
-import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port.js';
-import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port.js';
-import type { AudioTrackEntity } from '../../audio-track/audio-track.entity.js';
+import { IngestAudioService } from './ingest-audio.service.ts';
+import { InsufficientBalanceError } from './errors.ts';
+import type { AudioMetadataPort } from './ports/outbound/audio-metadata.port.ts';
+import type { BalanceCheckerPort } from '../../billing/ports/balance-checker.port.ts';
+import type { AudioStoragePort } from './ports/outbound/audio-storage.port.ts';
+import type { AudioTrackWriterPort } from './ports/outbound/audio-track-writer.port.ts';
+import type { AudioProcessingQueuePort } from './ports/outbound/audio-processing-queue.port.ts';
+import type { AudioTrackEntity } from '../../audio-track/audio-track.entity.ts';
 
 const TRACK_ID = 'track-uuid-001';
 const USER_ID = 'user-uuid-001';

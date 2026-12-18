@@ -1,10 +1,10 @@
 import type { Repository } from 'typeorm';
-import { TrackCompletedHandlers } from './track-completed.handlers.js';
-import type { AudioTrackEntity, TrackSummaries } from '../audio-track/audio-track.entity.js';
-import type { BalanceCheckerPort } from '../billing/ports/balance-checker.port.js';
-import type { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
-import type { NotificationService } from '../notification/notification.service.js';
-import type { EncryptionService } from '../common/services/encryption.service.js';
+import { TrackCompletedHandlers } from './track-completed.handlers.ts';
+import type { AudioTrackEntity, TrackSummaries } from '../audio-track/audio-track.entity.ts';
+import type { BalanceCheckerPort } from '../billing/ports/balance-checker.port.ts';
+import type { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.ts';
+import type { NotificationService } from '../notification/notification.service.ts';
+import type { EncryptionService } from '../common/services/encryption.service.ts';
 
 const TRACK_ID = 'track-1';
 const SUMMARIES: TrackSummaries = {

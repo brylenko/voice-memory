@@ -1,4 +1,4 @@
-import { TasksService } from './tasks.service.js';
+import { TasksService } from './tasks.service.ts';
 
 function setup(tracks: Array<{ id: string; summaries: unknown }>, reply = '1') {
   const set = jest.fn();

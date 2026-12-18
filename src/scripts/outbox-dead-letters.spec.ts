@@ -1,5 +1,5 @@
 import type { OutboxDeadLetter } from '@nestjs/outbox';
-import { runDeadLetterCommand } from './outbox-dead-letters.js';
+import { runDeadLetterCommand } from './outbox-dead-letters.ts';
 
 function setup(letters: Partial<OutboxDeadLetter>[] = []) {
   const deadLetters = {

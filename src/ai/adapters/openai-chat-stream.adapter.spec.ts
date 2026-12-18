@@ -1,5 +1,5 @@
-import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.js';
-import { OpenAiChatStreamAdapter } from './openai-chat-stream.adapter.js';
+import { AiAvailabilityService, AiUnavailableError } from '../ai-availability.ts';
+import { OpenAiChatStreamAdapter } from './openai-chat-stream.adapter.ts';
 
 async function* chunks(...deltas: (string | undefined)[]) {
   for (const content of deltas) yield { choices: [{ delta: { content } }] };

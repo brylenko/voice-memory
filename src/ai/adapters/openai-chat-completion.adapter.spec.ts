@@ -1,4 +1,4 @@
-import { OpenAiChatCompletionAdapter } from './openai-chat-completion.adapter.js';
+import { OpenAiChatCompletionAdapter } from './openai-chat-completion.adapter.ts';
 
 function setup(content: string | null | undefined) {
   const create = jest.fn().mockResolvedValue({ choices: content === undefined ? [] : [{ message: { content } }] });

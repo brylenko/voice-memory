@@ -1,4 +1,4 @@
-import { MemoryController } from './memory.controller.js';
+import { MemoryController } from './memory.controller.ts';
 
 function setup() {
   const days = { getDay: jest.fn().mockResolvedValue({ items: [] }) };

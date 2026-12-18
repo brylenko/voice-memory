@@ -7,21 +7,21 @@ import { OutboxModule, OutboxStorage } from '@nestjs/outbox';
 import { PostgresOutboxStore, fromTypeOrm } from '@nestjs/outbox/postgres';
 import { DataSource } from 'typeorm';
 import { createTraceMiddleware } from 'loopwarden/nestjs';
-import configuration from './config/configuration.js';
-import { AudioTrackEntity } from './audio-track/audio-track.entity.js';
-import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity.js';
-import { UserEntity } from './user/user.entity.js';
-import { AudioIngestModule } from './audio-ingest/audio-ingest.module.js';
-import { QueueModule } from './queue/queue.module.js';
-import { RagModule } from './rag/rag.module.js';
-import { NotificationModule } from './notification/notification.module.js';
-import { CommonModule } from './common/common.module.js';
-import { AiModule } from './ai/ai.module.js';
-import { BillingModule } from './billing/billing.module.js';
-import { StreamingModule } from './streaming/streaming.module.js';
-import { HealthModule } from './health/health.module.js';
-import { AssistantModule } from './assistant/assistant.module.js';
-import { MemoryModule } from './memory/memory.module.js';
+import configuration from './config/configuration.ts';
+import { AudioTrackEntity } from './audio-track/audio-track.entity.ts';
+import { AudioChunkEntity } from './audio-chunk/audio-chunk.entity.ts';
+import { UserEntity } from './user/user.entity.ts';
+import { AudioIngestModule } from './audio-ingest/audio-ingest.module.ts';
+import { QueueModule } from './queue/queue.module.ts';
+import { RagModule } from './rag/rag.module.ts';
+import { NotificationModule } from './notification/notification.module.ts';
+import { CommonModule } from './common/common.module.ts';
+import { AiModule } from './ai/ai.module.ts';
+import { BillingModule } from './billing/billing.module.ts';
+import { StreamingModule } from './streaming/streaming.module.ts';
+import { HealthModule } from './health/health.module.ts';
+import { AssistantModule } from './assistant/assistant.module.ts';
+import { MemoryModule } from './memory/memory.module.ts';
 
 @Module({
   controllers: [],

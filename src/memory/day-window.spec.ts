@@ -1,4 +1,4 @@
-import { dayWindow } from './day-window.js';
+import { dayWindow } from './day-window.ts';
 
 describe('dayWindow', () => {
   it('maps a UTC+3 local day onto the right UTC window', () => {

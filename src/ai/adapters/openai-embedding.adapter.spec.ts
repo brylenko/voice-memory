@@ -1,4 +1,4 @@
-import { OpenAiEmbeddingAdapter } from './openai-embedding.adapter.js';
+import { OpenAiEmbeddingAdapter } from './openai-embedding.adapter.ts';
 
 describe('OpenAiEmbeddingAdapter', () => {
   it('returns one vector per text, in order', async () => {

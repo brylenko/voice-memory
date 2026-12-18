@@ -1,4 +1,4 @@
-import { OpenAiTranscriptionAdapter } from './openai-transcription.adapter.js';
+import { OpenAiTranscriptionAdapter } from './openai-transcription.adapter.ts';
 
 function setup() {
   const create = jest.fn().mockResolvedValue({ text: 'hello world' });

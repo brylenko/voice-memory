@@ -1,5 +1,5 @@
-import { finalUtterancesAsDeltas, parseLiveSessionOptions } from './live-session-options.js';
-import type { UtteranceEvent } from '../ai/ports/utterance-transcription.port.js';
+import { finalUtterancesAsDeltas, parseLiveSessionOptions } from './live-session-options.ts';
+import type { UtteranceEvent } from '../ai/ports/utterance-transcription.port.ts';
 
 async function* events(list: UtteranceEvent[]) { yield* list; }
 

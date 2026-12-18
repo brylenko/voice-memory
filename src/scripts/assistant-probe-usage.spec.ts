@@ -14,7 +14,7 @@ describe('assistant-probe script without a question', () => {
       .mockImplementation((() => undefined) as never);
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
 
-    await import('./assistant-probe.js');
+    await import('./assistant-probe.ts');
     await new Promise((r) => setImmediate(r));
     process.argv = argv;
 

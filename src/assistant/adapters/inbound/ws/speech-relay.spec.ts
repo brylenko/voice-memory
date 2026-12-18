@@ -1,6 +1,6 @@
-import { AiUnavailableError } from '../../../../ai/ai-availability.js';
-import type { SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port.js';
-import { SpeechEvent, SpeechRelay } from './speech-relay.js';
+import { AiUnavailableError } from '../../../../ai/ai-availability.ts';
+import type { SpeechSynthesisPort } from '../../../../ai/ports/speech-synthesis.port.ts';
+import { SpeechEvent, SpeechRelay } from './speech-relay.ts';
 
 async function* chunks(list: Buffer[], delayMs = 0) {
   for (const c of list) {

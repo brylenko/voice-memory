@@ -1,4 +1,4 @@
-import { EchoGuard } from './echo-guard.js';
+import { EchoGuard } from './echo-guard.ts';
 
 describe('EchoGuard', () => {
   it('flags the assistant hearing its own answer (with recognition noise)', () => {

@@ -1,12 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { UserEntity } from '../../../../user/user.entity.js';
-import { AudioTrackEntity } from '../../../../audio-track/audio-track.entity.js';
-import { CALENDAR_TAG_PATTERNS, isCalendarTag } from '../../../../audio-track/calendar-tags.js';
-import { GoogleCalendarService, CalendarEvent } from '../../../../google/google-calendar.service.js';
-import { OAuthStateStore } from '../../../../google/oauth-state.store.js';
-import { TelegramApiClient } from './telegram-api.client.js';
+import { UserEntity } from '../../../../user/user.entity.ts';
+import { AudioTrackEntity } from '../../../../audio-track/audio-track.entity.ts';
+import { CALENDAR_TAG_PATTERNS, isCalendarTag } from '../../../../audio-track/calendar-tags.ts';
+import { GoogleCalendarService, CalendarEvent } from '../../../../google/google-calendar.service.ts';
+import { OAuthStateStore } from '../../../../google/oauth-state.store.ts';
+import { TelegramApiClient } from './telegram-api.client.ts';
 
 // callback_data payload format (all ≤64 bytes):
 //   cal_events:<trackId>          → show events list (Google or DB fallback); userId resolved from track

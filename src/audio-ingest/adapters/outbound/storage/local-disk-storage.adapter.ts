@@ -8,7 +8,7 @@ import {
   PresignedUpload,
   SaveAudioInput,
   StoredAudioFile,
-} from '../../../application/ports/outbound/audio-storage.port.js';
+} from '../../../application/ports/outbound/audio-storage.port.ts';
 
 /** Local-disk implementation. Swap for an S3AudioStorageAdapter in production
  * without touching IngestAudioService or any inbound adapter. */

@@ -1,4 +1,4 @@
-import { OpenAiTaggingAdapter } from './openai-tagging.adapter.js';
+import { OpenAiTaggingAdapter } from './openai-tagging.adapter.ts';
 
 function tag(reply: string, transcript = 'text') {
   const complete = jest.fn().mockResolvedValue(reply);

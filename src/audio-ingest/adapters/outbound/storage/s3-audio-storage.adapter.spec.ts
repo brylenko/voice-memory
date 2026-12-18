@@ -1,6 +1,6 @@
 import { InternalServerErrorException } from '@nestjs/common';
 import { HeadObjectCommand, NotFound, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { S3AudioStorageAdapter } from './s3-audio-storage.adapter.js';
+import { S3AudioStorageAdapter } from './s3-audio-storage.adapter.ts';
 
 /** A real client (presigning is local, no network) with `send` stubbed. */
 function setup(config: Record<string, unknown> = { 's3.bucket': 'voice' }) {

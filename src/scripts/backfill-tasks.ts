@@ -8,9 +8,9 @@
 import 'reflect-metadata';
 import { randomUUID } from 'crypto';
 import OpenAI from 'openai';
-import { dataSource } from '../data-source.js';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
-import type { ActionTask } from '../audio-track/audio-track.entity.js';
+import { dataSource } from '../data-source.ts';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
+import type { ActionTask } from '../audio-track/audio-track.entity.ts';
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 

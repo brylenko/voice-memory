@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ports/chat-completion.port.js';
-import { AudioIntent, IntentClassifierPort, RecordingType } from '../ports/intent-classifier.port.js';
+import { CHAT_COMPLETION_PORT, type ChatCompletionPort } from '../ports/chat-completion.port.ts';
+import { AudioIntent, IntentClassifierPort, RecordingType } from '../ports/intent-classifier.port.ts';
 
 const SYSTEM_PROMPT = `You classify voice messages into exactly one of these categories:
 

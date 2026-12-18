@@ -1,4 +1,4 @@
-import { SearchController } from './rag.controller.js';
+import { SearchController } from './rag.controller.ts';
 
 function setup(user: { id: string } | null) {
   const rag = { ask: jest.fn().mockResolvedValue({ answer: 'yes', sourceChunks: [] }) };

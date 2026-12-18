@@ -11,7 +11,7 @@ jest.unstable_mockModule('fs/promises', () => ({
   writeFile: jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
 }));
 const { access } = await import('fs/promises');
-const { LocalDiskStorageAdapter } = await import('./local-disk-storage.adapter.js');
+const { LocalDiskStorageAdapter } = await import('./local-disk-storage.adapter.ts');
 
 const accessMock = access as jest.MockedFunction<typeof access>;
 

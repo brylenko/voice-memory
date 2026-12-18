@@ -1,5 +1,5 @@
-import { DayOfWeek } from '../../audio-chunk/audio-chunk.entity.js';
-import { chunkTextBySentence, dayOfWeekOf } from './text-chunker.util.js';
+import { DayOfWeek } from '../../audio-chunk/audio-chunk.entity.ts';
+import { chunkTextBySentence, dayOfWeekOf } from './text-chunker.util.ts';
 
 describe('chunkTextBySentence', () => {
   it('keeps whole sentences together up to the target size', () => {

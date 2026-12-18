@@ -1,5 +1,5 @@
-import { AiAvailabilityService } from '../ai-availability.js';
-import { OpenAiQuotaProbe } from './openai-quota-probe.js';
+import { AiAvailabilityService } from '../ai-availability.ts';
+import { OpenAiQuotaProbe } from './openai-quota-probe.ts';
 
 function setup(create: jest.Mock) {
   let t = 10 * 60_000;

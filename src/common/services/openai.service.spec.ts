@@ -1,4 +1,4 @@
-import { OpenAiService } from './openai.service.js';
+import { OpenAiService } from './openai.service.ts';
 import { ConfigService } from '@nestjs/config';
 
 function makeService(apiKey = 'test-key') {

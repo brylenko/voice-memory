@@ -1,4 +1,4 @@
-import { DeviceUserResolver } from './device-user.resolver.js';
+import { DeviceUserResolver } from './device-user.resolver.ts';
 
 function setup(opts: { inserted: boolean; freeTracksUsed?: number; config?: Record<string, unknown> }) {
   const repo = {

@@ -1,6 +1,6 @@
 import { InternalServerErrorException } from '@nestjs/common';
 import { GetObjectCommand } from '@aws-sdk/client-s3';
-import { S3RetrievalAdapter } from './s3-retrieval.adapter.js';
+import { S3RetrievalAdapter } from './s3-retrieval.adapter.ts';
 
 async function* body(...parts: Uint8Array[]) { yield* parts; }
 

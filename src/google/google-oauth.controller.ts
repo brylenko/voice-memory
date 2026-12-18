@@ -2,9 +2,9 @@ import { Controller, Get, Query, Logger, Res } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { type Response } from 'express';
-import { GoogleCalendarService } from './google-calendar.service.js';
-import { OAuthStateStore } from './oauth-state.store.js';
-import { UserEntity } from '../user/user.entity.js';
+import { GoogleCalendarService } from './google-calendar.service.ts';
+import { OAuthStateStore } from './oauth-state.store.ts';
+import { UserEntity } from '../user/user.entity.ts';
 
 @Controller('auth/google')
 export class GoogleOAuthController {

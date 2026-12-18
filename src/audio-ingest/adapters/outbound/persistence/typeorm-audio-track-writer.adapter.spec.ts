@@ -1,5 +1,5 @@
-import { AudioTrackStatus } from '../../../../audio-track/audio-track.entity.js';
-import { TypeOrmAudioTrackWriterAdapter } from './typeorm-audio-track-writer.adapter.js';
+import { AudioTrackStatus } from '../../../../audio-track/audio-track.entity.ts';
+import { TypeOrmAudioTrackWriterAdapter } from './typeorm-audio-track-writer.adapter.ts';
 
 function setup() {
   const repo = {

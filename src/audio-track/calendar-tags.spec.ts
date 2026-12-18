@@ -1,4 +1,4 @@
-import { isCalendarTag } from './calendar-tags.js';
+import { isCalendarTag } from './calendar-tags.ts';
 
 describe('isCalendarTag', () => {
   it.each(['call', 'Team Meeting', 'zoom-sync', 'lesson'])('%s is a calendar tag', (tag) => {

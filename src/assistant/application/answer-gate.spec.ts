@@ -1,4 +1,4 @@
-import { gateAnswer, SKIP_TOKEN } from './answer-gate.js';
+import { gateAnswer, SKIP_TOKEN } from './answer-gate.ts';
 
 function tokens(parts: string[], onReturn?: () => void): AsyncIterable<string> {
   return {

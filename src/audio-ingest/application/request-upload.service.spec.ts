@@ -1,5 +1,5 @@
-import { InsufficientBalanceError } from './errors.js';
-import { RequestUploadService } from './request-upload.service.js';
+import { InsufficientBalanceError } from './errors.ts';
+import { RequestUploadService } from './request-upload.service.ts';
 
 function setup(remainingMinutes: number) {
   const balance = { getRemainingMinutes: jest.fn().mockResolvedValue(remainingMinutes) };

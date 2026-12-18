@@ -18,7 +18,7 @@ import { NestFactory } from '@nestjs/core';
 import { OutboxDeadLetters, OutboxModule, OutboxStorage } from '@nestjs/outbox';
 import { PostgresOutboxStore, fromTypeOrm } from '@nestjs/outbox/postgres';
 import { DataSource } from 'typeorm';
-import { dataSource } from '../data-source.js';
+import { dataSource } from '../data-source.ts';
 
 const USAGE =
   'Usage: outbox-dead-letters.js list [--topic <topic>] | requeue <id...> | requeue --all | purge <id...>';

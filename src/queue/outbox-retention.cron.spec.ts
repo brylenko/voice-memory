@@ -1,5 +1,5 @@
 import type { OutboxInbox } from '@nestjs/outbox';
-import { OutboxRetentionCron } from './outbox-retention.cron.js';
+import { OutboxRetentionCron } from './outbox-retention.cron.ts';
 
 describe('OutboxRetentionCron', () => {
   it('prunes inbox records older than 30 days', async () => {

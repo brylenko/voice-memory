@@ -1,12 +1,12 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
-import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
-import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
-import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.js';
-import { EncryptionService } from '../common/services/encryption.service.js';
+import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.ts';
+import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.ts';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
+import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.ts';
+import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.ts';
+import { EncryptionService } from '../common/services/encryption.service.ts';
 
 /**
  * Persistence lifecycle of a track whose transcript is produced live over a

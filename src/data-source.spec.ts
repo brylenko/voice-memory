@@ -1,7 +1,7 @@
 const env = { DB_HOST: 'db.internal', DB_PORT: '6543', DB_USER: 'u', DB_PASSWORD: 'p', DB_NAME: 'n' };
 const saved = { ...process.env };
 Object.assign(process.env, env);
-const { dataSource } = await import('./data-source.js');
+const { dataSource } = await import('./data-source.ts');
 process.env = saved; // other specs in this worker must not see these
 
 describe('dataSource', () => {

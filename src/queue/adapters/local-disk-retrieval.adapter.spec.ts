@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { LocalDiskRetrievalAdapter } from './local-disk-retrieval.adapter.js';
+import { LocalDiskRetrievalAdapter } from './local-disk-retrieval.adapter.ts';
 
 describe('LocalDiskRetrievalAdapter', () => {
   let dir: string;

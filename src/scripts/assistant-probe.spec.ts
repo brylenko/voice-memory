@@ -6,7 +6,7 @@ const create = jest.fn<(req: { model: string; messages: Array<{ role: string; co
 const OpenAI = jest.fn(() => ({ chat: { completions: { create } } }));
 const webSearch = jest.fn();
 jest.unstable_mockModule('openai', () => ({ default: OpenAI }));
-jest.unstable_mockModule('../ai/adapters/openai-web-search-chat-stream.adapter.js', () => ({
+jest.unstable_mockModule('../ai/adapters/openai-web-search-chat-stream.adapter.ts', () => ({
   OpenAiWebSearchChatStreamAdapter: webSearch,
 }));
 
@@ -16,7 +16,7 @@ describe('assistant-probe script', () => {
     process.argv = ['node', 'assistant-probe.js', 'what is SOLID', '--model', 'gpt-4o', '--no-search'];
     const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
-    await import('./assistant-probe.js');
+    await import('./assistant-probe.ts');
     await new Promise((r) => setImmediate(r));
     process.argv = argv;
 
