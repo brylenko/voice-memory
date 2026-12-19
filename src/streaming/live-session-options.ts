@@ -1,4 +1,4 @@
-import type { UtteranceEvent } from '../ai/ports/utterance-transcription.port.js';
+import type { UtteranceEvent } from '../ai/ports/utterance-transcription.port.ts';
 
 /** Channels a live client may declare; anything else falls back to the default. */
 const LIVE_CHANNELS = ['web-live', 'wear-live'] as const;

@@ -4,16 +4,16 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { type EntityManager, Repository } from 'typeorm';
 import type { Job } from 'bull';
 import { Outbox } from '@nestjs/outbox';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
-import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.js';
-import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.js';
-import { AUDIO_RETRIEVAL_PORT, type AudioRetrievalPort } from './ports/audio-retrieval.port.js';
-import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../ai/ports/transcription.port.js';
-import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.js';
-import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.js';
-import type { AudioProcessingJob } from './audio-processing-job.interface.js';
-import { EncryptionService } from '../common/services/encryption.service.js';
-import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.js';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
+import { AudioChunkRepository } from '../audio-chunk/audio-chunk.repository.ts';
+import { chunkTextBySentence, dayOfWeekOf } from '../common/services/text-chunker.util.ts';
+import { AUDIO_RETRIEVAL_PORT, type AudioRetrievalPort } from './ports/audio-retrieval.port.ts';
+import { TRANSCRIPTION_PORT, type TranscriptionPort } from '../ai/ports/transcription.port.ts';
+import { EMBEDDING_PORT, type EmbeddingPort } from '../ai/ports/embedding.port.ts';
+import { SUMMARIZATION_PORT, type SummarizationPort, SummaryTemplate } from '../ai/ports/summarization.port.ts';
+import type { AudioProcessingJob } from './audio-processing-job.interface.ts';
+import { EncryptionService } from '../common/services/encryption.service.ts';
+import { TRACK_COMPLETED_TOPIC, type TrackCompletedPayload } from './track-completed.event.ts';
 
 @Processor('audio-processing')
 export class AudioProcessorProcessor {

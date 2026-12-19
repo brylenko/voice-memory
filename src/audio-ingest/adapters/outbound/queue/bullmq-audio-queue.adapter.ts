@@ -4,8 +4,8 @@ import type { Queue } from 'bull';
 import {
   AudioProcessingQueuePort,
   EnqueueAudioProcessingInput,
-} from '../../../application/ports/outbound/audio-processing-queue.port.js';
-import type { AudioProcessingJob } from '../../../../queue/audio-processing-job.interface.js';
+} from '../../../application/ports/outbound/audio-processing-queue.port.ts';
+import type { AudioProcessingJob } from '../../../../queue/audio-processing-job.interface.ts';
 
 @Injectable()
 export class BullMqAudioQueueAdapter implements AudioProcessingQueuePort {

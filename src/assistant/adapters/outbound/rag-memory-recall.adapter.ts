@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { RagService } from '../../../rag/rag.service.js';
-import { DayDigestService } from '../../../memory/day-digest.service.js';
-import type { MemoryRecall, MemoryRecallPort } from '../../application/ports/memory-recall.port.js';
+import { RagService } from '../../../rag/rag.service.ts';
+import { DayDigestService } from '../../../memory/day-digest.service.ts';
+import type { MemoryRecall, MemoryRecallPort } from '../../application/ports/memory-recall.port.ts';
 
 const MAX_DISTANCE = 0.75; // explicit memory questions: be more permissive than opportunistic hints
 

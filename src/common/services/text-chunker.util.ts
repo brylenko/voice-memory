@@ -1,4 +1,4 @@
-import { DayOfWeek } from '../../audio-chunk/audio-chunk.entity.js';
+import { DayOfWeek } from '../../audio-chunk/audio-chunk.entity.ts';
 
 export function chunkTextBySentence(text: string, targetSize = 800): string[] {
   const sentences = text

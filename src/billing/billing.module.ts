@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { BALANCE_CHECKER_PORT } from './ports/balance-checker.port.js';
-import { MockBalanceCheckerAdapter } from './adapters/mock-balance-checker.adapter.js';
+import { BALANCE_CHECKER_PORT } from './ports/balance-checker.port.ts';
+import { MockBalanceCheckerAdapter } from './adapters/mock-balance-checker.adapter.ts';
 
 @Global()
 @Module({

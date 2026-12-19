@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { readFile } from 'fs/promises';
-import { AudioRetrievalPort } from '../ports/audio-retrieval.port.js';
+import { AudioRetrievalPort } from '../ports/audio-retrieval.port.ts';
 
 /** Counterpart to LocalDiskStorageAdapter: storageKey is a local filesystem path. */
 @Injectable()

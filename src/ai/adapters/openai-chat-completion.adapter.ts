@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { OpenAiService } from '../../common/services/openai.service.js';
-import { ChatCompletionOptions, ChatCompletionPort, ChatMessage } from '../ports/chat-completion.port.js';
+import { OpenAiService } from '../../common/services/openai.service.ts';
+import { ChatCompletionOptions, ChatCompletionPort, ChatMessage } from '../ports/chat-completion.port.ts';
 
 @Injectable()
 export class OpenAiChatCompletionAdapter implements ChatCompletionPort {

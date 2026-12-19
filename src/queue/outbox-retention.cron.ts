@@ -5,7 +5,7 @@ import { OutboxInbox } from '@nestjs/outbox';
 /**
  * @nestjs/outbox deletes nothing on its own: every completed track leaves one
  * inbox row per consumer. Dead letters are kept on purpose — they hold unbilled
- * minutes and unsent summaries, and need a human to requeue or drop them.
+ * minutes and unsent summaries: src/scripts/outbox-dead-letters.ts requeues or drops them.
  */
 @Injectable()
 export class OutboxRetentionCron {

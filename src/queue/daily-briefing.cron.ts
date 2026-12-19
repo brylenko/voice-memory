@@ -2,10 +2,10 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.js';
-import { UserEntity } from '../user/user.entity.js';
-import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.js';
-import { EncryptionService } from '../common/services/encryption.service.js';
+import { AudioTrackEntity, AudioTrackStatus } from '../audio-track/audio-track.entity.ts';
+import { UserEntity } from '../user/user.entity.ts';
+import { TelegramApiClient } from '../audio-ingest/adapters/inbound/telegram/telegram-api.client.ts';
+import { EncryptionService } from '../common/services/encryption.service.ts';
 
 // Round eventDate to HH:MM in Kyiv time — used as de-dup key
 function timeSlotKey(track: AudioTrackEntity): string {

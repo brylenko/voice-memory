@@ -1,4 +1,4 @@
-import type { ChatCompletionOptions, ChatMessage } from './chat-completion.port.js';
+import type { ChatCompletionOptions, ChatMessage } from './chat-completion.port.ts';
 
 /**
  * Outbound port: token-streaming chat completion. Kept separate from

@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { GoogleCalendarService } from './google-calendar.service.js';
-import { GoogleOAuthController } from './google-oauth.controller.js';
-import { OAuthStateStore } from './oauth-state.store.js';
+import { GoogleCalendarService } from './google-calendar.service.ts';
+import { GoogleOAuthController } from './google-oauth.controller.ts';
+import { OAuthStateStore } from './oauth-state.store.ts';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UserEntity } from '../user/user.entity.js';
+import { UserEntity } from '../user/user.entity.ts';
 
 @Module({
   imports: [TypeOrmModule.forFeature([UserEntity])],

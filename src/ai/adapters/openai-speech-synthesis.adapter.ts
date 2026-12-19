@@ -1,6 +1,6 @@
 import type OpenAI from 'openai';
-import type { SpeechSynthesisPort } from '../ports/speech-synthesis.port.js';
-import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.js';
+import type { SpeechSynthesisPort } from '../ports/speech-synthesis.port.ts';
+import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.ts';
 
 export interface SpeechSynthesisConfig {
   model: string;

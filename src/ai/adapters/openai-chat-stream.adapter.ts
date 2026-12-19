@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { OpenAiService } from '../../common/services/openai.service.js';
-import type { ChatCompletionOptions, ChatMessage } from '../ports/chat-completion.port.js';
-import type { ChatStreamPort } from '../ports/chat-stream.port.js';
-import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.js';
+import { OpenAiService } from '../../common/services/openai.service.ts';
+import type { ChatCompletionOptions, ChatMessage } from '../ports/chat-completion.port.ts';
+import type { ChatStreamPort } from '../ports/chat-stream.port.ts';
+import { AiAvailabilityService, AiUnavailableError, isQuotaError } from '../ai-availability.ts';
 
 @Injectable()
 export class OpenAiChatStreamAdapter implements ChatStreamPort {

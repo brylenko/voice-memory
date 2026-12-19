@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TerminusModule } from '@nestjs/terminus';
-import { HealthController } from './health.controller.js';
-import { EventLoopMonitorService } from './event-loop-monitor.service.js';
-import { QueueModule } from '../queue/queue.module.js';
+import { HealthController } from './health.controller.ts';
+import { EventLoopMonitorService } from './event-loop-monitor.service.ts';
+import { QueueModule } from '../queue/queue.module.ts';
 
 @Module({
   imports: [TerminusModule, QueueModule],
